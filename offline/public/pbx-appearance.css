@@ -1,0 +1,16 @@
+/* Shared PBX appearance tokens. Light is the default; all dark overrides are opt-in. */
+:root{--pbx-accent:#f46d35;--pbx-surface:#fff;--pbx-raised:#f8fafc;--pbx-canvas:#f5f7fa;--pbx-text:#172b46;--pbx-secondary:#536176;--pbx-line:#dce3ec;--pbx-warning-bg:#fff7ed;--pbx-warning-line:#fed7aa;--pbx-warning-text:#c2410c;--pbx-warning-icon:#ffedd5;--pbx-success-bg:#ecfdf5;--pbx-success-line:#a7f3d0;--pbx-success-text:#047857;--pbx-success-icon:#d1fae5}
+html[data-pbx-theme=dark]{color-scheme:dark;--workspace:#111827;--panel:#1f2937;--border:#374151;--border-strong:#475569;--ink:#f1f5f9;--muted:#b2bdce;--faint:#94a3b8;--orange:#f46d35;--orange-deep:#ff9b6d;--orange-tint:#442c23;--pbx-surface:#1f2937;--pbx-raised:#263445;--pbx-canvas:#111b2b;--pbx-text:#f1f5f9;--pbx-secondary:#bac7d8;--pbx-line:#3b4a60;--pbx-warning-bg:#35271b;--pbx-warning-line:#74502b;--pbx-warning-text:#ffb36b;--pbx-warning-icon:#50341d;--pbx-success-bg:#153a2e;--pbx-success-line:#286247;--pbx-success-text:#6ee7a2;--pbx-success-icon:#214d3a}
+.pbx-appearance-toggle{display:flex;align-items:center;gap:9px;min-height:32px;font-family:inherit;font-size:12px;cursor:pointer;border-radius:6px;border:1px solid var(--pbx-line);background:var(--pbx-surface);color:var(--pbx-text);box-shadow:none!important;padding:7px 10px}
+.pbx-live-rail .pbx-appearance-toggle{margin-top:8px;width:100%;background:transparent;border:1px solid #394352;color:#e2e6ee;padding:8px 9px}
+.pbx-live-rail .pbx-appearance-toggle:hover{background:#262b32;color:#fff}
+.pbx-appearance-toggle:focus-visible{outline:2px solid #f46d35;outline-offset:2px}
+.pbx-appearance-toggle svg{flex-shrink:0}
+html[data-pbx-theme=dark] .pbx-appearance-toggle svg{color:#ffbf69}
+html[data-pbx-theme=dark] body{background:var(--workspace);color:var(--ink)}
+html[data-pbx-theme=dark] :is(button.primary,.button.primary,.d-primary,.pbx-mark){background:#f46d35;color:white;border-color:#f46d35}
+html[data-pbx-theme=dark] :is(button.primary,.button.primary,.d-primary):hover:not(:disabled){background:#e55f28;color:white;border-color:#e55f28}
+html[data-pbx-theme=dark] :is(input,select,textarea){accent-color:#f46d35}
+html[data-pbx-theme=dark] :is(input,textarea)::placeholder{color:#94a3b8}
+html[data-pbx-theme=dark] :is(button,a,input,select,textarea,summary):focus-visible{outline-color:#f46d35}
+html[data-pbx-theme=dark] .d-handover-preview iframe{background:#fff;color-scheme:light}

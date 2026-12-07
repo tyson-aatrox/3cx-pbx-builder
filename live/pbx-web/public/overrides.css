@@ -1,0 +1,15 @@
+input[readonly]{background:#111923;color:#9fb0c3;border-style:dashed;cursor:not-allowed}
+.field-note{margin:14px 0 0;padding:10px 12px;border-left:3px solid #e3ae55;background:#1d1a14;color:#c7b58f;font-size:.82rem}
+.table-wrap{overflow-x:auto;border:1px solid #334359;border-radius:10px}
+.user-table{width:100%;min-width:1120px;border-collapse:collapse;background:#0d151f}
+.user-table th{position:sticky;top:0;padding:10px 7px;background:#172331;color:#9fb0c3;text-align:left;font-size:.72rem;letter-spacing:.02em;white-space:nowrap}
+.user-table td{padding:6px;border-top:1px solid #263649;vertical-align:middle}
+.user-table label{gap:0;font-size:0}
+.user-table input,.user-table select{min-width:105px;padding:9px;font-size:.86rem;border-radius:6px}
+.user-table td:first-child input{min-width:76px;width:76px}
+.user-table td:nth-child(4) input{min-width:175px}
+.user-table td:nth-child(7) select{min-width:160px}
+.user-table td:nth-child(8) select{min-width:74px}
+.owner-row{background:#10242a}
+.icon-button{width:36px;height:36px;padding:0;font-size:1.25rem;line-height:1}
+.provider-lock{margin-top:4px;color:#8ce5e2;font-size:.76rem;font-weight:500}

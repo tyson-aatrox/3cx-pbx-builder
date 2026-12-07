@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>Live PBX | 3CX PBX Builder</title>
+  <!-- Live workspace: Holiday Manager / Aatrox Operations theme. -->
+  <link rel="stylesheet" href="styles.css?v=0.28.10">
+  <link rel="stylesheet" href="overrides.css?v=0.28.10">
+  <link rel="stylesheet" href="workflow.css?v=0.28.10">
+  <link rel="stylesheet" href="theme.css?v=0.29.1-preview9.1">
+  <link rel="stylesheet" href="utility.css?v=0.28.10">
+  <link rel="stylesheet" href="live.css?v=0.29.1-preview9.3c4">
+<link rel="stylesheet" href="pbx-appearance.css?v=1"><link rel="stylesheet" href="pbx-dark-live.css?v=1"><script src="pbx-appearance.js?v=1"></script></head>
+<body class="pbx-live-shell">
+  <aside class="pbx-live-rail" aria-label="Application navigation">
+    <div class="pbx-brand"><span class="pbx-mark" aria-hidden="true">A</span><div><strong>AATROX</strong><small>OPERATIONS</small></div></div>
+    <div class="pbx-rail-label">PBX BUILDER</div>
+    <nav class="workflow-nav live-workflow-nav" aria-label="Live builder stages">
+      <a href="#connection" id="connectionNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg><strong>Connections</strong></a>
+      <a href="#users" class="active" id="usersNav"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3"/><path d="M4 20v-2a6 6 0 0 1 12 0v2M17 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></svg><strong>Users</strong></a>
+      <a href="#departments" id="departmentsNav"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4m-6 4v-4h12v4"/></svg><strong>Departments</strong></a>
+      <a href="#sip-trunks" id="sipTrunksNav"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h1m-1 10h1m7-10h3m-3 10h3"/></svg><strong>SIP Trunks</strong></a>
+      <a href="#call-flows" id="callFlowsNav"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h7.5V14M14 17.5H6.5V10"/></svg><strong>Call flows</strong></a>
+      <div class="pbx-rail-separator"></div>
+      <a class="pbx-offline-link" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></svg><strong>Offline builder</strong></a>
+    </nav>
+    <div class="pbx-rail-bottom"><div class="pbx-account-info"><span>ACCOUNT</span><strong id="account" class="live-account"></strong></div><button id="logout" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6m4-12 4 4-4 4m-6-4h12"/></svg>Logout</button><small>v0.29.1-preview9.3c4 · Live development</small></div>
+  </aside>
+  <div class="pbx-live-content">
+  <header class="app-header live-app-header">
+    <div><span class="eyebrow">CONFIGURATION MANAGEMENT</span><div class="pbx-heading-line"><h1>3CX PBX Builder</h1><details class="pbx-info"><summary aria-label="About PBX Builder" title="About PBX Builder">i</summary><div class="pbx-info-content">Live PBX configuration workspace.</div></details></div></div>
+    <div class="app-header-actions"><span id="liveModePill" class="pill pbx-mode-pill" hidden>Read-only</span><span id="connectionPill" class="pill" hidden>Connected</span></div>
+  </header>
+  <main class="workflow-main live-workflow-main">
+    <div class="inline-status" id="notice" role="status" aria-live="polite">Checking authentication…</div>
+    <section class="workflow-page live-connect-page" id="connection">
+      <div class="page-heading">
+        <div class="pbx-heading-line"><h2>Connect to 3CX</h2><details class="pbx-info"><summary aria-label="Connection help" title="Connection help">i</summary><div class="pbx-info-content">Enter your PBX details. Credentials and access tokens stay on the server.</div></details></div>
+      </div>
+      <div id="connectPanel">
+        <form id="connectForm" class="grid live-connect-grid" autocomplete="on">
+          <label>PBX URL<input type="url" name="url" value="https://crouchlab.3cx.com.au" placeholder="https://your-pbx.example.com" required autocomplete="url"></label>
+          <label>System Owner username<input name="username" value="998" required autocomplete="username"></label>
+          <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+          <label>Security code (if required)<input name="securityCode" autocomplete="one-time-code"></label>
+          <div class="live-connect-actions"><button class="primary" type="submit" id="connectBtn">Connect</button></div><p class="section-note" style="grid-column:1/-1">Lab PBX details are pre-filled for testing. Use your browser password manager to fill the password, or enter it manually. Both pre-filled fields can be changed.</p>
+        </form>
+      </div>
+      <div id="connectedPanel" hidden>
+        <div class="live-connection-summary">
+          <div><strong id="pbxHost">Connected PBX</strong><p id="connectionDetails"></p><p id="writeBanner"></p></div>
+          <button type="button" id="disconnect">Disconnect</button>
+        </div>
+      </div>
+    </section>
+    <div id="workspace" hidden>
+      <section class="workflow-page live-users-page" id="users">
+        <div class="page-heading">
+          <div class="pbx-heading-line"><h2>Users and Extensions</h2><details class="pbx-info"><summary aria-label="Extension management help" title="Extension management help">i</summary><div class="pbx-info-content">Manage imported extensions and review changes before applying them. Changes are staged locally until reviewed and confirmed.</div></details></div>
+        </div>
+        <div class="extension-plan live-extension-plan" aria-label="Live extension plan">
+          <div class="live-plan-stats"><strong id="planUsers">0</strong><span>Existing extensions</span></div>
+          <div class="live-plan-stats"><strong id="planDirty">0</strong><span>Unsaved changes</span></div>
+        </div>
+        <div class="section-head live-users-section-head">
+          <div class="pbx-heading-line"><span id="extensionCount" class="pill">0 users</span><details class="pbx-info"><summary aria-label="Bulk selection help" title="Bulk selection help">i</summary><div class="pbx-info-content">Select existing extensions to bulk edit.</div></details></div>
+          <div class="head-actions">
+            <button type="button" id="refresh" title="Reload extensions from 3CX">Refresh</button>
+            <label class="pbx-numbering-control">Extension digits<select id="extensionDigits" aria-describedby="extensionDigitsStatus"><option value="auto">Waiting for ENL</option><option value="2">2 digits</option><option value="3">3 digits</option><option value="4">4 digits</option><option value="5">5 digits</option></select></label><button type="button" id="addFive">Add 5 users</button>
+            <button class="primary" type="button" id="addUser">Add user</button>
+          </div>
+        </div>
+        <div id="extensionDigitsStatus" class="pbx-numbering-status" role="status" aria-live="polite"></div><div class="live-grid-toolbar">
+          <label>Search extensions<input id="search" type="search" placeholder="Extension, name or email" autocomplete="off"></label>
+          <label>View<select id="viewFilter"><option value="all">All extensions</option><option value="changed">Unsaved edits</option><option value="new">New extensions</option></select></label>
+          <div class="pbx-grid-meta"><span id="visibleCount" class="live-visible-count"></span><details class="pbx-info"><summary aria-label="Extension field restrictions" title="Extension field restrictions">i</summary><div class="pbx-info-content">First name, last name, email and loaded mobile and caller ID fields support inline editing. Extension numbers and roles are read-only for imported users. All live edits require server approval. All new-user fields appear in the review. Creation writes are locked pending live validation. Phone fields require a loaded current value and the demo phone-write policy for confirmation. Existing department memberships are read-only in this build.</div></details></div>
+        </div>
+        <div id="extensions" class="stack">
+          <div class="table-wrap">
+            <table class="user-table live-extension-table">
+              <thead><tr>
+                <th><input type="checkbox" id="selectAll" aria-label="Select all extensions on this page" title="Select all on this page"></th>
+                <th>Extension</th><th>First name</th><th>Last name</th><th>Email</th><th>Mobile</th><th>Outbound caller ID</th><th>Department</th><th>Role</th><th></th>
+              </tr></thead>
+              <tbody id="extensionRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="live-pagination"><button type="button" id="prevPage">Previous</button><span id="pageInfo"></span><button type="button" id="nextPage">Next</button></div>
+        
+        <div id="createFieldStatus" class="inline-status live-error" role="status" hidden>New user creation is preview-only until system-wide number availability and live field writes are validated.</div>
+        <div class="live-change-toolbar">
+          <span id="draftCount">No pending changes</span>
+          <div class="head-actions">
+            <button id="discardDrafts" type="button">Discard draft changes</button>
+            <button type="button" id="openBulk" disabled>Edit</button>
+            <button id="prepareCreate" type="button" disabled>Review new users</button>
+            <button id="prepareInline" class="primary" type="button" disabled>Review extension changes</button>
+          </div>
+        </div>
+      </section>
+      <section class="workflow-page live-departments-page" id="departments" hidden>
+        <div id="departmentStatus" class="inline-status" role="status" aria-live="polite">Waiting for PBX import.</div>
+        <div id="departmentList">
+        <div class="page-heading pbx-dept-heading">
+          <div class="pbx-heading-line"><h2>Departments</h2><details class="pbx-info"><summary aria-label="About departments" title="About departments">i</summary><div class="pbx-info-content">Read-only view of imported departments and user memberships. Counts reflect imported users only, not queues, ring groups or other system extensions. Internal FAVOURITES groups are excluded. Department configuration writes are limited to approved lab departments on the trial PBX.</div></details></div>
+        </div>
+        <div class="pbx-dept-toolbar">
+          <label>Search departments<input id="departmentSearch" type="search" placeholder="Department name" autocomplete="off"></label>
+          <span id="departmentCount" class="live-visible-count" aria-live="polite"></span>
+          <button type="button" id="departmentCreate" class="primary">+ Create department</button><button type="button" id="departmentRefresh" title="Reload departments and memberships from 3CX">Refresh</button>
+        </div>
+        <div class="table-wrap"><table class="user-table pbx-dept-table"><thead><tr><th scope="col">Department</th><th scope="col">Time zone</th><th scope="col">Office hours</th><th scope="col">Members</th><th scope="col">Actions</th></tr></thead><tbody id="departmentRows"></tbody></table></div>
+        <div class="live-pagination"><button type="button" id="departmentPrev">Previous</button><span id="departmentPage"></span><button type="button" id="departmentNext">Next</button></div>
+        </div>
+        <div id="departmentDetails" class="pbx-dept-details" hidden>
+          <div class="page-heading pbx-dept-heading"><div class="pbx-heading-line"><h2 id="departmentName" tabindex="-1">Department</h2><details class="pbx-info"><summary aria-label="About department membership" title="About department membership">i</summary><div class="pbx-info-content">Roles are taken from each user's matching department membership, not their role in another department. Missing role information is shown as Not loaded.</div></details></div><button type="button" id="departmentClose">Back to departments</button></div>
+          <div id="departmentMissing" class="inline-status" role="status" hidden></div>
+          <div id="departmentMemberContent">
+          <div class="dept-tabs" role="tablist" aria-label="Department details"><button type="button" role="tab" id="deptHoursTab" aria-controls="departmentSchedule" aria-selected="true">Office Hours</button><button type="button" role="tab" id="deptMembersTab" aria-controls="departmentMembersPanel" aria-selected="false" tabindex="-1">Members</button></div>
+          <div id="departmentSchedule" class="pbx-schedule-section" role="tabpanel" aria-labelledby="deptHoursTab"></div>
+          <div id="departmentMembersPanel" role="tabpanel" aria-labelledby="deptMembersTab" hidden>
+          <div class="pbx-dept-toolbar"><label>Search members<input id="departmentMemberSearch" type="search" placeholder="Extension or name" autocomplete="off"></label><span id="departmentMemberCount" aria-live="polite"></span><button type="button" id="departmentDetailRefresh" title="Reload departments and memberships from 3CX">Refresh</button></div>
+          <div class="table-wrap"><table class="user-table pbx-dept-members"><thead><tr><th scope="col">Extension</th><th scope="col">Name</th><th scope="col">Role</th></tr></thead><tbody id="departmentMemberRows"></tbody></table></div>
+          <div class="live-pagination"><button type="button" id="departmentMemberPrev">Previous</button><span id="departmentMemberPage"></span><button type="button" id="departmentMemberNext">Next</button></div>
+          </div>
+          </div>
+        </div>
+      </section>
+      <section class="workflow-page" id="sipTrunks" hidden>
+        <div class="section-head"><div><h2>SIP Trunks</h2><p class="section-note">Manage standard provider trunks. Changes are local drafts only.</p></div><div class="head-actions"><span class="pill">PBX read-only</span><button type="button" id="trunkRefresh">Refresh</button><button type="button" id="trunkCreate" class="primary" disabled>+ Create trunk</button></div></div>
+        <div id="trunkStatus" class="inline-status" role="status"></div>
+        <div class="live-flow-counts" id="trunkCounts"></div>
+        <details id="trunkCoverage" class="live-flow-coverage"><summary>Discovery coverage</summary><div id="trunkCoverageBody"></div></details>
+        <div class="trunk-search"><label>Search trunks<input id="trunkSearch" type="search" placeholder="Name, number or provider"></label><button id="trunkDiscardAll" type="button" disabled>Discard all drafts</button></div>
+        <div class="table-scroll"><table class="trunk-table"><thead><tr><th>Trunk</th><th>Main number</th><th>Registrar</th><th>DIDs</th><th>Status</th><th>Actions</th></tr></thead><tbody id="trunkRows"></tbody></table></div>
+        <div class="head-actions trunk-pagination"><button id="trunkPrev" type="button">Previous</button><span id="trunkPage"></span><button id="trunkNext" type="button">Next</button></div>
+      </section>
+      <section class="workflow-page" id="callFlows" hidden>
+        <div class="section-head"><div><h2>Call flows</h2><p class="section-note">Individual inbound call flows, organised by their first routing object.</p></div><div class="head-actions"><span class="pill">PBX read-only</span><button id="flowEditDraft" type="button" disabled>Edit draft</button><button id="flowNewDraft" type="button" class="primary" disabled >Create call flow</button><button id="flowBack" type="button" hidden>Back to call flows</button><button id="flowRefresh" type="button">Refresh</button></div></div>
+        <div id="flowStatus" role="status" class="inline-status">Waiting for PBX connection.</div>
+        <div id="flowCounts" class="live-flow-counts"></div>
+        <details id="flowCoverage" class="live-flow-coverage"><summary>Discovery coverage and limitations</summary><div id="flowCoverageBody"></div></details>
+        <div id="flowOverview">
+          <div class="flow-overview-tools"><label>Flow type<select id="flowType"></select></label><label>Search<input id="flowSearch" type="search" placeholder="Name, department or DID"></label></div>
+          <div class="flow-overview-table"><table class="trunk-table"><thead><tr><th>Call flow</th><th>Entry object</th><th>Inbound DIDs</th><th>Status</th><th>Actions</th></tr></thead><tbody id="flowObjects"></tbody></table></div>
+          <div class="flow-overview-pagination head-actions"><button type="button" id="flowListPrev">Previous</button><span id="flowListPage">1 / 1</span><button type="button" id="flowListNext">Next</button></div>
+          <details class="flow-review-list" id="flowUnassigned"><summary>Numbers without a confirmed entry object</summary><div id="flowUnassignedRows"></div></details>
+        </div>
+        <div id="flowInboundHeader" class="flow-inbound-header" hidden></div>
+        <div class="live-flow-layout" id="flowDiscoveryLayout" hidden>
+          <div class="live-flow-main"><div class="live-flow-toolbar"><strong id="flowTitle">Select a call flow</strong><div class="head-actions"><button id="flowZoomOut" type="button" aria-label="Zoom out">−</button><span id="flowZoomLabel">100%</span><button id="flowZoomIn" type="button" aria-label="Zoom in">+</button><button id="flowFit" type="button">Fit</button></div></div>
+            <div class="flow-view-options"><label><input id="flowShowMembers" type="checkbox"> Show agents and members</label><span>Drag background to pan · scroll to zoom</span></div><div id="flowViewport" class="live-flow-viewport" tabindex="0" aria-label="Read-only call flow canvas"><div id="flowSurface"></div></div>
+            <div id="flowDetails" class="live-flow-details">Select an object to inspect its configured destinations.</div>
+          </div>
+        </div>
+        <div id="flowDraftEditor" class="flow-draft-editor" hidden>
+          <div class="flow-draft-heading"><div><strong>Call flow draft</strong><span id="flowDraftChanges" role="status">No unsaved changes</span></div><div class="head-actions"><button id="flowDraftUndo" type="button" disabled>Undo</button><button id="flowDraftRedo" type="button" disabled>Redo</button><button id="flowDraftAuto" type="button">Auto layout</button><button id="flowDraftSave" class="primary" type="button">Save draft</button><button id="flowDraftClose" type="button">Close draft</button></div></div>
+          <p id="flowDraftNotice" class="section-note" role="status">Draft only. Nothing is written to 3CX.</p>
+          <div class="flow-draft-grid" id="flowDraftGrid">
+            <aside class="flow-draft-palette"><strong>Component library</strong><div class="component-tabs" role="group" aria-label="Component library"><button type="button" id="flowLibraryExisting" aria-pressed="true">Existing</button><button type="button" id="flowLibraryNew" aria-pressed="false">Create new</button></div><input id="flowLibrarySearch" type="search" aria-label="Search components" placeholder="Search components"><label id="flowLibraryTypeLabel">Object type<select id="flowLibraryType"></select></label><label id="flowLibrarySourceLabel">Source<select id="flowLibrarySource"><option value="all">All objects</option><option value="PBX">Existing PBX</option><option value="Draft">Saved drafts</option></select></label><span class="section-note">Drag or click to add.</span><div id="flowDraftPalette"></div><div id="flowLibraryPagination" class="component-pagination"><button type="button" id="flowLibraryPrev" aria-label="Previous components">‹</button><span id="flowLibraryPage"></span><button type="button" id="flowLibraryNext" aria-label="Next components">›</button></div></aside>
+            <div class="flow-draft-workspace">
+              <div class="flow-draft-toolbar"><span>Drag output + to top input · × removes a connection · drag background to pan</span><div class="head-actions"><button type="button" id="flowDraftZoomOut" aria-label="Zoom out">−</button><span id="flowDraftZoomLabel">100%</span><button type="button" id="flowDraftZoomIn" aria-label="Zoom in">+</button><button type="button" id="flowDraftFit">Fit</button></div></div>
+              <div id="flowDraftViewport" tabindex="0" aria-label="Draft routing canvas"><div id="flowDraftSurface"></div></div>
+            </div>
+            <aside id="flowDraftSettings" class="flow-draft-settings" hidden></aside>
+          </div>
+        </div>
+      </section>
+      <div id="reviewHome"></div>
+      <section class="workflow-page live-review-page" id="reviewPanel" hidden>
+        <div class="section-head"><div><h2>Review proposed changes</h2><p id="reviewMeta" class="section-note"></p></div><div class="head-actions"><button type="button" id="bulkBack" hidden>Back</button><button type="button" id="cancelReview">Cancel review</button></div></div>
+        <div class="table-wrap"><table class="user-table live-review-table"><thead><tr><th>Extension</th><th>Current</th><th>Proposed</th></tr></thead><tbody id="reviewRows"></tbody></table></div>
+        <label class="live-approval"><input type="checkbox" id="approveCheck"> I have reviewed the target PBX and each proposed change.</label>
+        <div class="head-actions"><button type="button" id="commitBtn" class="primary" disabled>Apply reviewed changes to 3CX</button></div>
+        <p id="reviewHelp" class="section-note">Reviewing a change does not update the PBX.</p>
+      </section>
+      <section class="workflow-page live-results-page" id="resultsPanel" hidden><h2>Operation results</h2><div id="results"></div></section>
+    </div>
+  </main>
+  </div>
+  <dialog id="bulkPanel" class="pbx-bulk-dialog" aria-labelledby="bulkDialogTitle">
+    <div class="pbx-modal-heading"><h2 id="bulkDialogTitle">Edit selected users</h2><span id="bulkStep" class="pbx-modal-step" aria-live="polite">1 / 2 · Edit</span></div>
+        <div id="bulkEditPage">
+          <div class="section-head"><div><div class="pbx-heading-line"><h3>Edit fields</h3><details class="pbx-info"><summary aria-label="Bulk editing help" title="Bulk editing help">i</summary><div class="pbx-info-content">Only checked fields will be applied to selected existing users. A checked phone field applies the same value to every selected user; blank clears that field. Only use numbers authorised for this PBX.</div></details></div><p id="selectedCount" class="section-note">0 users selected</p></div><button type="button" id="closeBulk">Close</button></div>
+          
+          <div class="live-bulk-fields">
+            <label><input type="checkbox" data-edit-field="FirstName"> Change first name</label><input id="bulkFirstName" placeholder="First name">
+            <label><input type="checkbox" data-edit-field="LastName"> Change last name</label><input id="bulkLastName" placeholder="Last name">
+            <label><input type="checkbox" data-edit-field="EmailAddress"> Change email</label><input id="bulkEmailAddress" type="email" placeholder="Email (blank clears email)">
+            <label><input type="checkbox" data-edit-field="MobileNumber"> Change mobile number</label><input id="bulkMobileNumber" inputmode="tel" placeholder="Mobile number (blank clears)">
+            <label><input type="checkbox" data-edit-field="OutboundCallerID"> Change outbound caller ID</label><input id="bulkOutboundCallerID" inputmode="tel" placeholder="Caller ID (blank clears)">
+          </div>
+          <div class="live-bulk-fields"><label><input type="checkbox" id="bulkDepartmentEnabled"> Change department</label><select id="bulkDepartment" disabled></select></div>
+          <p class="section-note">Department moves must be reviewed separately from other fields. Inherited office hours, timezone and language may change.</p>
+          <div class="pbx-modal-actions"><button id="prepareBulk" class="primary" type="button">Review</button></div>
+          <div id="bulkNotice" class="inline-status live-bulk-notice" role="status" aria-live="polite" hidden></div>
+        </div>
+    <div id="bulkReviewPage" hidden></div>
+    <div id="bulkReviewNotice" class="inline-status live-error" role="alert" hidden></div>
+  </dialog>
+  <dialog id="departmentEditor" class="pbx-bulk-dialog pbx-dept-editor" aria-labelledby="departmentEditorTitle">
+    <div class="pbx-modal-heading"><h2 id="departmentEditorTitle">Department configuration</h2><span id="deptEditorStep" class="pbx-modal-step">1 / 2 · Edit</span></div>
+    <div id="deptEditPage">
+      <div class="dept-fields"><label>Department name<input id="deptEditName" maxlength="100"></label><div class="dept-zone-field"><label id="deptZoneLabel" for="deptZoneTrigger">Time zone</label><div class="dept-zone-picker" id="deptZonePicker"><button type="button" id="deptZoneTrigger" class="dept-zone-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="deptZonePopup"><span id="deptZoneValue">Global time zone</span><span aria-hidden="true">⌄</span></button><div id="deptZonePopup" class="dept-zone-popup" role="dialog" aria-label="Select time zone" hidden><input id="deptZoneSearch" type="search" placeholder="Search time zones…" aria-label="Search time zones" autocomplete="off"><div id="deptZoneOptions" class="dept-zone-options" role="listbox" aria-label="Time zones"></div></div></div></div></div>
+      <section class="dept-copy" aria-labelledby="deptCopyTitle">
+        <div class="dept-copy-heading"><strong id="deptCopyTitle">Copy schedule</strong><span>Copy office hours and break times to other days.</span></div>
+        <div class="dept-copy-grid">
+          <label class="dept-copy-source">From<select id="deptCopySource"></select></label>
+          <div class="dept-copy-targets"><div class="dept-copy-target-heading"><span id="deptCopyTargetLabel">To days</span><div class="dept-copy-shortcuts" role="group" aria-label="Select destination days"><button type="button" data-dept-copy-preset="weekdays">Weekdays</button><button type="button" data-dept-copy-preset="weekend">Weekend</button><button type="button" data-dept-copy-preset="all">All</button><button type="button" data-dept-copy-preset="clear">Clear</button></div></div><div id="deptCopyDays" role="group" aria-labelledby="deptCopyTargetLabel"></div></div>
+        </div>
+        <div class="dept-copy-footer"><span id="deptCopyStatus" role="status" aria-live="polite">Select the days to replace. Changes stay in this draft until reviewed and applied.</span><button id="deptCopy" type="button" disabled>Copy to days</button></div>
+      </section>
+      <div class="table-wrap dept-editor-table-wrap"><table class="user-table dept-week dept-editor-week"><colgroup><col class="dept-day-col"><col><col></colgroup><thead><tr><th>Day</th><th>Office hours</th><th>Break times</th></tr></thead><tbody id="deptEditRows"></tbody></table></div>
+      <details class="dept-schedule-help"><summary>Schedule limitations</summary><p class="section-note">Existing midnight-to-midnight periods are retained. New overnight or equal-time periods are not yet supported.</p></details>
+      <div class="pbx-modal-actions"><button id="deptCancel" type="button">Cancel</button><button id="deptReview" class="primary" type="button">Review</button></div>
+    </div>
+    <div id="deptReviewPage" hidden><div id="deptReviewContent"></div><p id="deptReviewStatus" class="section-note"></p><label id="deptConfirmLabel" hidden><input id="deptConfirm" type="checkbox"> I have reviewed these changes and the target PBX.</label><div class="pbx-modal-actions"><button id="deptBack" type="button">Back</button><button id="deptDone" type="button">Close review</button><button id="deptApply" class="primary" type="button" hidden disabled>Apply to 3CX</button></div></div>
+    <p id="deptEditorError" class="inline-status live-error" role="alert" hidden></p>
+  </dialog>
+  <dialog id="flowDidDialog" class="pbx-bulk-dialog" aria-labelledby="flowDidTitle">
+    <div class="flow-wizard-header"><div><h2 id="flowDidTitle">Manage DIDs</h2><p class="section-note" id="flowDidTarget"></p></div><button type="button" id="flowDidX" aria-label="Close DID manager">×</button></div>
+    <div class="flow-wizard-steps" id="flowDidSteps"></div>
+    <div class="flow-wizard-body">
+      <div id="flowDidError" class="live-error" role="alert"></div>
+      <div id="flowDidSelect">
+        <p class="section-note">Select the DIDs that should enter this flow. Deselect to remove an assignment. Selecting a number from another flow proposes a transfer. Changes are draft only.</p>
+        <div class="flow-wizard-tools"><label>Search numbers<input id="flowDidSearch" type="search" placeholder="Number, trunk or assignment"></label><label>SIP trunk<select id="flowDidTrunk"></select></label></div>
+        <div class="flow-wizard-table"><table class="trunk-table"><thead><tr><th><input type="checkbox" id="flowDidSelectPage" aria-label="Select current and available DIDs on this page"></th><th>DID</th><th>SIP trunk</th><th>Current assignment</th></tr></thead><tbody id="flowDidRows"></tbody></table></div>
+        <div class="flow-wizard-pagination"><span id="flowDidSelected" class="section-note"></span><div class="head-actions"><button id="flowDidPrev" type="button">Previous</button><span id="flowDidPage"></span><button id="flowDidNextPage" type="button">Next</button></div></div>
+        <p class="section-note">Bulk selection includes current and available numbers only. Select transfers individually. Review-required routes are locked. No explicit assignment does not mean the number receives no calls; the trunk default may still apply.</p>
+      </div>
+      <div id="flowDidReview" hidden>
+        <p class="section-note">Review the proposed changes. Both source and destination flow drafts will be updated together. The original PBX configuration remains unchanged.</p>
+        <div class="flow-wizard-table"><table class="trunk-table"><thead><tr><th>DID / trunk</th><th>Original PBX assignment</th><th>Current draft assignment</th><th>Proposed assignment</th><th>Change</th></tr></thead><tbody id="flowDidReviewRows"></tbody></table></div>
+        <div id="flowDidWarnings" class="flow-did-warnings" hidden></div>
+        <label class="flow-did-confirm"><input id="flowDidApprove" type="checkbox"> I have reviewed the affected flows and understand these changes are draft only.</label>
+      </div>
+    </div>
+    <div class="flow-wizard-footer"><button type="button" id="flowDidCancel">Cancel</button><div class="head-actions"><button type="button" id="flowDidReset">Reset selection</button><button type="button" id="flowDidBack" hidden>Back</button><button type="button" id="flowDidNext" class="primary">Review changes</button></div></div>
+  </dialog>
+  <dialog id="flowCreateDialog" class="pbx-bulk-dialog" aria-labelledby="flowCreateTitle">
+    <div class="flow-wizard-header"><h2 id="flowCreateTitle">Create call flow</h2><button type="button" id="flowWizardX" aria-label="Close wizard">×</button></div>
+    <div class="flow-wizard-steps" id="flowWizardSteps"></div>
+    <div class="flow-wizard-body">
+      <div id="flowWizardError" class="live-error" role="alert"></div>
+      <div id="flowWizardDefine" class="flow-wizard-fields">
+        <label>Call flow name<input id="flowWizardName" maxlength="100" placeholder="Customer enquiries"></label>
+        <label>First routing object<select id="flowWizardMode"><option value="new">Create new object</option><option value="existing">Use existing object</option></select></label>
+        <label>Object type<select id="flowWizardKind"></select></label>
+        <label id="flowWizardExistingLabel" hidden>Existing object<select id="flowWizardExisting"></select></label>
+        <label id="flowWizardNumberLabel" hidden>Extension / number<input id="flowWizardNumber" inputmode="numeric" maxlength="32"></label>
+        <label id="flowWizardMailboxLabel" hidden>Voicemail box<select id="flowWizardMailbox"></select></label>
+        <p id="flowWizardHint" class="section-note"></p>
+      </div>
+      <div id="flowWizardDids" hidden>
+        <p class="section-note">Select one or more inbound DIDs. Existing assignments to other flows and numbers requiring review cannot be selected. A number without an explicit assignment may currently use the trunk default; this draft proposes a new assignment.</p>
+        <div class="flow-wizard-tools"><label>Search numbers<input id="flowWizardSearch" type="search" placeholder="DID or trunk"></label><label>SIP trunk<select id="flowWizardTrunk"></select></label></div>
+        <div class="flow-wizard-table"><table class="trunk-table"><thead><tr><th></th><th>DID</th><th>Trunk</th><th>Assignment</th></tr></thead><tbody id="flowWizardDidRows"></tbody></table></div>
+        <div class="flow-wizard-pagination"><span id="flowWizardSelected" class="section-note"></span><div class="head-actions"><button type="button" id="flowWizardPrev">Previous</button><span id="flowWizardPage"></span><button type="button" id="flowWizardNextPage">Next</button></div></div>
+      </div>
+      <div id="flowWizardReview" hidden></div>
+    </div>
+    <div class="flow-wizard-footer"><button type="button" id="flowWizardCancel">Cancel</button><div class="head-actions"><button type="button" id="flowWizardBack" hidden>Back</button><button type="button" id="flowWizardNext" class="primary">Next</button></div></div>
+  </dialog>
+  <dialog id="flowDraftLinkDialog" class="pbx-bulk-dialog" aria-labelledby="flowDraftLinkTitle">
+    <div class="pbx-modal-heading"><h2 id="flowDraftLinkTitle">Connect blocks</h2></div>
+    <p id="flowDraftLinkSummary"></p>
+    <label>Routing output<select id="flowDraftLinkOutput"></select></label>
+    <div class="pbx-modal-actions"><button id="flowDraftLinkCancel" type="button">Cancel</button><button id="flowDraftLinkConfirm" type="button" class="primary" disabled>Connect</button></div>
+  </dialog>
+  <dialog id="trunkEditor" class="pbx-bulk-dialog" aria-labelledby="trunkEditorTitle">
+    <form id="trunkForm" autocomplete="off">
+      <div class="trunk-editor-header"><div><h2 id="trunkEditorTitle">Create SIP trunk</h2><p class="section-note">Draft only · No changes applied to 3CX</p></div><button id="trunkCancelTop" type="button" class="trunk-close" aria-label="Close editor">×</button></div>
+      <div class="trunk-tabs" role="tablist" aria-label="Trunk configuration"><button type="button" id="trunkGeneralTab" role="tab" aria-selected="true" aria-controls="trunkGeneralPane">General</button><button type="button" id="trunkDidsTab" role="tab" aria-selected="false" aria-controls="trunkDidsPane">DID Numbers <span id="trunkDidTabCount">0</span></button></div>
+      <div class="trunk-editor-body">
+        <div id="trunkEditorErrors" role="alert" class="live-error"></div>
+        <div id="trunkGeneralPane" role="tabpanel" aria-labelledby="trunkGeneralTab">
+        <div class="trunk-section">
+          <h3>General</h3>
+          <div class="trunk-form-grid">
+            <label>Trunk name<input name="name" maxlength="100" required></label>
+            <div class="trunk-route-stack"><label>Default route<select name="routeType"></select></label><label id="trunkRouteTarget">Destination<select name="routeTarget"></select></label><label id="trunkRouteExternal" hidden>Outside number<input name="routeExternal" type="text" inputmode="numeric" pattern="[0-9]{2,32}" maxlength="32" autocomplete="off" placeholder="Digits only"></label></div>
+          </div>
+        </div>
+        <div class="trunk-section">
+          <h3>VoIP provider</h3>
+          <div class="trunk-form-grid">
+            <label>Country<select name="country"></select></label>
+            <label>Provider template<select name="template"></select></label>
+            <p class="section-note trunk-wide" id="trunkTemplateStatus" role="status"></p>
+          </div>
+        </div>
+        <div class="trunk-section">
+          <h3>Account details</h3>
+          <div class="trunk-form-grid">
+            <label>Main trunk number<input name="main" maxlength="32" required></label>
+            <label>Authentication ID<input name="authId" maxlength="128" autocomplete="off"></label>
+            <p class="section-note trunk-wide" id="trunkAuthNote"></p>
+            <label>Department scope<select name="groups" multiple size="3"></select><small class="section-note">System Wide or select departments (Ctrl-click for multiple).</small></label>
+            <label>Simultaneous calls<input name="calls" type="number" min="1" max="10000" required></label>
+          </div>
+        </div>
+        <div class="trunk-section">
+          <h3>Server details</h3>
+          <div class="trunk-form-grid">
+            <label>Registrar / server<input name="host" maxlength="253" required></label>
+            <div class="trunk-port"><label>Registrar port<input name="port" type="number" min="1" max="65535" placeholder="Provider default"></label><label class="trunk-check"><input type="checkbox" name="portAuto"> Auto-discovery</label></div>
+          </div>
+        </div>
+        <details class="trunk-section trunk-options" id="trunkOptions">
+          <summary>Additional options</summary>
+          <div class="trunk-form-grid">
+            <label>Outbound proxy<input name="proxy" maxlength="253"></label>
+            <div class="trunk-port"><label>Proxy port<input name="proxyPort" type="number" min="1" max="65535" placeholder="Provider default"></label><label class="trunk-check"><input type="checkbox" name="proxyAuto"> Auto-discovery</label></div>
+            <label>Require registration for<select name="registration"><option value="">Select requirement</option><option value="Nothing">No registration (provider dependent)</option><option value="IncomingCalls">Incoming calls</option><option value="OutgoingCalls">Outgoing calls</option><option value="InOutCalls">Incoming and outgoing</option></select></label>
+            <label>Transport<select name="transport"><option value="">Provider default / unknown</option><option>Any</option><option>UDP</option><option>TCP</option><option>TLS</option></select></label>
+            <label class="trunk-check"><input type="checkbox" name="inbound"> Enable inbound calls</label>
+            <label class="trunk-check"><input type="checkbox" name="outbound"> Enable outbound calls</label>
+          </div>
+        </details>
+        </div>
+        <div id="trunkDidsPane" role="tabpanel" aria-labelledby="trunkDidsTab" hidden>
+          <div class="did-heading"><div><h3>DID Numbers</h3><p class="section-note" id="didCoverage"></p></div><div class="head-actions"><button type="button" id="didBulk">Bulk add</button><button type="button" id="didAdd" class="primary">+ Add DID</button></div></div>
+          <div id="didNotice" role="status" class="section-note"></div>
+          <div id="didEntry" class="did-entry" hidden>
+            <div class="did-heading"><strong id="didEntryTitle">Add DID</strong><button type="button" id="didEntryCancel" aria-label="Cancel DID entry">×</button></div>
+            <div id="didSingleFields"><label>DID<input id="didNumber" type="text" inputmode="tel" maxlength="33" placeholder="0861001000 or +61861001000"></label></div>
+            <div id="didBulkFields" hidden>
+              <div class="did-import-tabs"><button type="button" id="didListMode">Paste / CSV</button><button type="button" id="didRangeMode">Number range</button></div>
+              <div id="didListFields"><label>Numbers or CSV<textarea id="didList" rows="5" placeholder="One number per line, or CSV with a DID column"></textarea></label><label class="did-file">Import CSV<input type="file" id="didFile" accept=".csv,.txt,text/csv,text/plain"></label></div>
+              <div id="didRangeFields" hidden class="trunk-form-grid"><label>First DID<input id="didRangeStart" maxlength="33"></label><label>Last DID<input id="didRangeEnd" maxlength="33"></label></div>
+              <p class="section-note">Up to 1,000 numbers per batch. Existing number formatting is preserved.</p>
+            </div>
+            <div class="head-actions"><button type="button" id="didEntryApply" class="primary">Add to draft</button></div>
+          </div>
+          <div class="did-search"><label>Search DIDs<input id="didSearch" type="search" placeholder="Search number or destination"></label><button type="button" id="didRemoveSelected" disabled>Remove selected</button></div>
+          <div class="did-table-wrap"><table class="trunk-table did-table"><thead><tr><th><input type="checkbox" id="didSelectPage" aria-label="Select all removable DIDs on this page"></th><th>DID</th><th>Destination / routing</th><th>Status</th><th>Actions</th></tr></thead><tbody id="didRows"></tbody></table></div>
+          <div class="did-bottom"><span id="didCount" class="section-note"></span><div class="head-actions"><button type="button" id="didPrev">Previous</button><span id="didPage"></span><button type="button" id="didNext">Next</button></div></div>
+          <p class="section-note">DID changes are saved with the trunk draft. Routing assignments are reviewed in the Incoming Call milestone.</p>
+        </div>
+      </div>
+      <div class="trunk-editor-footer"><span class="section-note">Passwords and live provisioning deferred.</span><div class="head-actions"><button type="button" id="trunkCancel">Cancel</button><button type="submit" class="primary">Save draft</button></div></div>
+    </form>
+  </dialog>
+  <script type="module" src="live.js?v=0.29.1-preview9.3c4"></script>
+</body>
+</html>

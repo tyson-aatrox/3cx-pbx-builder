@@ -1,0 +1,46 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Runtime / temporary
+*.log
+*.tmp
+*.temp
+*.bak
+*.old
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Generated archives / 3CX backups
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tgz
+*Db.xml
+MappingTable.xml
+
+# Sensitive 3CX server-side templates - add only after deliberate sanitisation
+/templates/backup_*.zip
+/templates/reference-objects.xml
+
+# Keys / certificates / secrets
+*.key
+*.p12
+*.pfx
+*.jks
+.env
+.env.*
+secrets/
+private/
+
+# Customer/export data
+uploads/
+exports/
+generated/
+event_logs*.csv
+*.pcap
+*.pcapng

@@ -1,0 +1,287 @@
+/* Shared Aatrox shell adapted from live Preview9.3c1b. Offline only. */
+
+body.pbx-live-shell{
+  --workspace:#f3f6fa;--panel:#fff;--border:#e1e7ee;--border-strong:#d5dfeb;
+  --ink:#152543;--muted:#657387;--faint:#8795a7;--orange:#f46d35;
+  --orange-deep:#c75225;--orange-tint:#ffede5;--teal:#29a36a;
+  display:grid;grid-template-columns:198px minmax(0,1fr);align-items:start;
+  min-height:100vh;background:var(--workspace);color:var(--ink);
+  font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+.pbx-live-shell [hidden]{display:none!important}
+.pbx-live-rail{position:sticky;top:0;height:100vh;overflow-y:auto;min-width:0;display:flex;flex-direction:column;background:#0b0c10;color:#e2e6ee;border:0;border-right:1px solid #202329;border-radius:0;padding:20px 10px 15px}
+.pbx-brand{display:flex;align-items:center;gap:10px;padding:4px 4px 24px;border-bottom:1px solid #1d2026;margin-bottom:18px}
+.pbx-mark{width:34px;height:34px;display:grid;place-items:center;flex-shrink:0;background:#f46d35;color:#fff;border-radius:9px;font-size:19px;font-weight:800}
+.pbx-brand strong{display:block;font-size:13px;letter-spacing:1.2px;color:#fff}.pbx-brand small{display:block;font-size:8px;letter-spacing:1.5px;color:#a2b2c5;margin-top:3px}
+.pbx-rail-label,.pbx-account-info>span{font-size:9px;letter-spacing:1.1px;font-weight:700;color:#8e9bad;padding:0 10px;margin-bottom:7px}
+.pbx-live-rail .live-workflow-nav{position:static;display:grid;gap:4px;width:100%;margin:0;padding:0;overflow:visible;border:0;box-shadow:none;background:transparent;border-radius:0}
+.pbx-live-rail .live-workflow-nav>a,.pbx-live-rail .live-workflow-nav>.workflow-nav-upcoming{display:flex;align-items:center;justify-content:flex-start;min-height:40px;gap:9px;padding:10px;border:0;border-radius:7px;background:transparent;color:#e2e6ee;box-shadow:none;text-align:left;font-size:12px;text-decoration:none}
+.pbx-live-rail .live-workflow-nav strong{display:block;font-size:12px;font-weight:600;white-space:nowrap}.pbx-live-rail svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.pbx-live-rail .live-workflow-nav>a:hover,.pbx-live-rail .live-workflow-nav>a.active{background:#262b32;color:#fff;box-shadow:inset 3px 0 #f46d35}
+.pbx-live-rail .live-workflow-nav>.workflow-nav-upcoming{color:#87909d;cursor:default;gap:7px}.workflow-nav-upcoming small{margin-left:auto;font-size:9px;color:#87909d}
+.pbx-rail-separator{height:1px;background:#252931;margin:9px 4px}
+.pbx-rail-bottom{margin-top:auto;padding:18px 4px 0}.pbx-account-info{border-top:1px solid #262b32;padding:13px 6px 8px}.pbx-account-info>span{display:block;padding:0;margin:0 0 4px}.pbx-account-info .live-account{display:block;color:#fff;font-size:12px;overflow-wrap:anywhere}
+.pbx-rail-bottom button{display:flex;align-items:center;gap:9px;background:transparent;color:#e2e6ee;border:0;box-shadow:none;padding:9px 6px;width:100%;font-size:12px;text-align:left}.pbx-rail-bottom button:hover{background:#262b32}.pbx-rail-bottom>small{display:block;color:#a2b2c5;font-size:10px;padding:8px 6px}
+/* Hash links remain the original scrolling navigation; reflect the selected section. */
+.pbx-live-shell:has(#connection:target) #usersNav,.pbx-live-shell:has(#workspace[hidden]) #usersNav{background:transparent;box-shadow:none;color:#b5bdca}
+.pbx-live-shell:has(#connection:target) #connectionNav,.pbx-live-shell:has(#workspace[hidden]) #connectionNav{background:#262b32;box-shadow:inset 3px 0 #f46d35;color:#fff}
+.pbx-live-content{min-width:0;padding:27px 34px 46px}
+.pbx-live-shell .live-app-header{width:100%;max-width:none;margin:0 0 18px;padding:0 0 18px;border-bottom:1px solid #e3e7ed;gap:16px;align-items:center}
+.pbx-live-shell .live-app-header h1{font:700 26px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;color:#152543;letter-spacing:-.5px;margin:5px 0}.pbx-live-shell .eyebrow{font-size:10px;letter-spacing:1.1px;color:#c75225}.pbx-live-shell .live-app-header p{font-size:12px;margin:0;color:#708099}
+.pbx-live-shell main.live-workflow-main{width:100%;max-width:none;min-height:0;margin:0;padding:0}.pbx-live-shell .live-workflow-main>.inline-status{width:100%;margin:0 0 14px;overflow-wrap:anywhere}
+.pbx-live-shell .live-workflow-main .workflow-page{width:100%;max-width:none;min-width:0;margin:0 0 16px;padding:19px 18px;background:#fff;border:1px solid #e1e7ee;border-radius:10px;box-shadow:none;scroll-margin-top:16px;animation:none}
+.pbx-live-shell .page-heading{padding:0 0 12px;margin:0 0 14px;border-bottom:1px solid #e7ecf1}.pbx-live-shell .page-heading h2,.pbx-live-shell .workflow-page h2{font-size:17px;line-height:1.35;margin:0 0 5px}.pbx-live-shell .page-heading p,.pbx-live-shell .section-note{font-size:12px;line-height:1.5;color:#708099;margin:0}.pbx-live-shell h3{font-size:14px}
+.pbx-live-shell label{color:#536176;font-size:12px;font-weight:600}.pbx-live-shell input,.pbx-live-shell select,.pbx-live-shell textarea{font:inherit;font-size:13px;border-radius:6px;padding:9px 10px;border-color:#d5dfeb}.pbx-live-shell input[type=checkbox]{width:16px;height:16px;min-width:16px;accent-color:#c75225;margin:0}
+.pbx-live-content button,.pbx-live-content .button{font-size:12px;font-weight:600;padding:9px 12px;border-radius:6px;border-color:#dae1ea;color:#172d4c;box-shadow:none;line-height:1.35}.pbx-live-content button.primary{background:#f46d35;border-color:#f46d35;color:#fff}.pbx-live-content button.danger{background:#fff5f5;color:#b42318;border-color:#f2b6b6}.pbx-live-content button:disabled{opacity:.5}.pbx-live-shell :focus-visible{outline:2px solid #c75225;outline-offset:2px}
+.pbx-live-shell .live-connect-grid{gap:12px 16px}.pbx-live-shell .live-connect-actions{margin-top:2px}.pbx-live-shell .live-connection-summary{padding:12px 14px;border:1px solid #dee5ee;background:#f7f9fc;border-radius:8px}.pbx-live-shell .live-connection-summary strong{color:#132a47;font-size:15px}.pbx-live-shell .live-connection-summary p{font-size:12px;margin:3px 0 0;overflow-wrap:anywhere}.pbx-live-shell #writeBanner{color:#536784;font-weight:600}.pbx-live-shell #connectionPill{background:#eaf7ee;color:#237445;border:1px solid #cee9d6;font-weight:700;overflow-wrap:anywhere}
+.pbx-live-shell .live-extension-plan{grid-template-columns:minmax(140px,1fr) repeat(2,minmax(100px,175px));align-items:stretch;gap:12px;margin:0 0 15px;padding:0;border:0;background:transparent}.pbx-live-shell .live-extension-plan>div{border:1px solid #e1e7ee;border-radius:8px;padding:12px 14px;background:#fff}.pbx-live-shell .live-extension-plan>div:first-child{background:#f7f9fc}.pbx-live-shell .live-extension-plan p{font-size:12px}.pbx-live-shell .live-plan-stats strong{font-size:23px;line-height:1.15;color:#182e4b}.pbx-live-shell .live-plan-stats span{font-size:11px;color:#708099}
+.pbx-live-shell .live-grid-toolbar{margin:12px 0;gap:10px}.pbx-live-shell .section-head{gap:10px;margin-bottom:12px}.pbx-live-shell .live-visible-count{font-size:12px}.pbx-live-shell .head-actions{gap:7px}.pbx-live-shell .pill{font-size:11px;padding:5px 9px;border-radius:30px}.pbx-live-shell .table-wrap{max-width:100%;min-width:0;overflow-x:auto;border:1px solid #e1e7ee;border-radius:8px}.pbx-live-shell .live-extension-table{min-width:1140px;table-layout:auto}.pbx-live-shell .user-table th{background:#f7f9fc;color:#536784;font-size:11px;padding:10px 8px}.pbx-live-shell .user-table td{font-size:12px;color:#233956;padding:6px 8px;border-color:#e8edf4}.pbx-live-shell .live-extension-table input:not([type=checkbox]),.pbx-live-shell .live-extension-table select{padding:7px 8px;font-size:12px;min-height:32px}.pbx-live-shell .live-extension-table td:nth-child(5) input{min-width:175px}.pbx-live-shell .live-extension-table td:nth-child(2) input{min-width:70px;width:70px}.pbx-live-shell .live-extension-table td:first-child input{width:16px;min-width:16px}.pbx-live-shell .live-extension-table td label{font-size:0}.pbx-live-shell .live-extension-table tbody tr:not(.live-dirty):not(.live-new):hover{background:#f7f9fc}.pbx-live-shell .live-extension-table .live-readonly{border-style:solid;background:#f5f7fa}.pbx-live-shell .live-extension-table td.live-not-available{color:#657387}.pbx-live-shell .live-pagination{font-size:12px;margin:10px 0 12px}.pbx-live-shell .live-field-note{font-size:11px;margin:12px 0;padding:9px 11px;background:#f7f9fc}.pbx-live-shell .live-change-toolbar{padding-top:12px;margin-top:12px;gap:10px}.pbx-live-shell .live-change-toolbar>span{font-size:12px}.pbx-live-shell .live-bulk-panel{background:#f7f9fc;border-color:#dee5ee;padding:16px;margin-top:14px}.pbx-live-shell .live-bulk-fields{margin:12px 0}.pbx-live-shell .live-bulk-fields label{font-size:12px}.pbx-live-shell .live-review-table{min-width:520px}.pbx-live-shell .live-approval{font-size:12px;margin:14px 0}.pbx-live-shell .live-bulk-notice{max-width:none}.pbx-live-shell #workspace{min-width:0}
+@media(max-width:1050px){.pbx-live-content{padding:22px 18px 36px}.pbx-live-shell .live-extension-plan{grid-template-columns:1fr 1fr}.pbx-live-shell .live-extension-plan>div:first-child{grid-column:1/-1}}
+@media(max-width:760px){body.pbx-live-shell{display:block}.pbx-live-rail{height:auto;position:static;padding:12px;border-right:0}.pbx-brand{margin:0 0 8px;padding:0 0 10px}.pbx-rail-label{display:none}.pbx-live-rail .live-workflow-nav{display:flex;overflow-x:auto;gap:4px}.pbx-live-rail .live-workflow-nav>a,.pbx-live-rail .live-workflow-nav>.workflow-nav-upcoming{flex:none;min-height:36px;white-space:nowrap}.pbx-live-rail .workflow-nav-upcoming small,.pbx-rail-separator{display:none}.pbx-rail-bottom{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 0;gap:12px}.pbx-account-info{border:0;padding:4px 0}.pbx-rail-bottom button{width:auto;padding:6px 10px}.pbx-rail-bottom>small{display:none}.pbx-live-content{padding:18px 12px 30px}.pbx-live-shell .live-app-header{flex-wrap:wrap}.pbx-live-shell .live-app-header h1{font-size:23px}.pbx-live-shell .live-workflow-main .workflow-page{padding:14px 12px}.pbx-live-shell .live-grid-toolbar label{min-width:0;max-width:none;flex:1 1 130px}.pbx-live-shell .live-change-toolbar .head-actions>*{flex:1 1 120px}.pbx-live-shell .live-bulk-fields{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.pbx-live-shell *{scroll-behavior:auto!important;animation:none!important}}
+/* Reset the original eight-stage horizontal grid in the vertical rail. */
+.pbx-live-rail .live-workflow-nav{grid-template-columns:minmax(0,1fr);grid-auto-flow:row}
+.pbx-live-rail .workflow-nav-upcoming small{font-size:8px}
+
+/* Offline-specific layout; all workflow and data handlers remain unchanged. */
+.pbx-offline-shell{--line:var(--border);--accent:var(--orange)}
+.pbx-offline-shell .pbx-live-content{padding:27px 34px 30px}
+.pbx-offline-shell .live-app-header{padding-bottom:12px;margin-bottom:12px}
+.pbx-offline-shell .live-app-header h1{margin:3px 0}
+.pbx-offline-shell .live-app-header .badge{font-size:11px;font-weight:700;padding:5px 10px;background:#ffede5;border-color:#f6d3c1;color:#a34420}
+.pbx-offline-shell .offline-source-stage{display:flex;align-items:center;gap:9px;min-height:40px;padding:10px;border-radius:7px;color:#fff;background:#262b32;box-shadow:inset 3px 0 #f46d35;font-size:12px}
+.pbx-offline-shell:has(#generatorLanding[hidden]) .offline-source-stage{display:none}
+.pbx-offline-shell .pbx-live-rail .live-workflow-nav>a.complete:not(.active) svg{color:#82c4a3}
+.pbx-offline-shell .pbx-live-rail .live-workflow-nav>a.active strong{color:#fff}
+.pbx-offline-shell .generator-landing{width:100%;max-width:980px;margin:0;padding:0;gap:12px}
+.pbx-offline-shell .utility-intro,.pbx-offline-shell .source-options{border:1px solid var(--border);border-radius:10px;box-shadow:none;padding:15px 18px}
+.pbx-offline-shell .utility-intro h2{font-size:17px;margin:6px 0}
+.pbx-offline-shell .utility-intro p{font-size:12px}
+.pbx-offline-shell .source-options{gap:10px}
+.pbx-offline-shell .source-option{padding:14px;border-radius:8px;gap:10px;background:#f7f9fc}
+.pbx-offline-shell .source-option.selected{border-color:var(--orange);background:var(--orange-tint)}
+.pbx-offline-shell .source-radio strong{font-size:14px}
+.pbx-offline-shell .source-radio input{width:16px;height:16px;margin:3px 0 0;padding:0;accent-color:var(--orange-deep)}
+.pbx-offline-shell .utility-status{font-size:12px;border-radius:8px}
+.pbx-offline-shell main.live-workflow-main .workflow-page{padding:15px 18px}
+.pbx-offline-shell .page-heading{margin-bottom:10px;padding-bottom:9px}
+.pbx-offline-shell .page-heading>span{font-size:10px;color:var(--orange-deep)}
+.pbx-offline-shell .workflow-page>.section-head h3{font-size:14px}
+.pbx-offline-shell .workflow-page .section-head{align-items:center}
+.pbx-offline-shell .workflow-page-wide{transform:none;width:100%;margin:0}
+.pbx-offline-shell .workflow-controls{width:100%;max-width:none;margin:12px 0 0;padding:10px 14px;border-color:var(--border);box-shadow:0 -4px 16px #1525430b}
+.pbx-offline-shell .workflow-controls span{font-size:12px}
+.pbx-offline-shell .extension-plan{grid-template-columns:minmax(180px,1fr) minmax(160px,240px) minmax(150px,220px);padding:12px;gap:12px}
+.pbx-offline-shell .card,.pbx-offline-shell .subcard,.pbx-offline-shell .nested{border-radius:8px;padding:14px;box-shadow:none;min-width:0}
+.pbx-offline-shell .table-wrap{width:100%;max-width:100%;min-width:0}
+.pbx-offline-shell .user-table input:not([type=checkbox]),.pbx-offline-shell .user-table select{padding:7px 8px;font-size:12px;min-height:32px}
+.pbx-offline-shell .review-summary{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.pbx-offline-shell .review-card{padding:12px;border-radius:8px}
+.pbx-offline-shell .review-card strong{font-size:23px;color:#182e4b}
+.pbx-offline-shell .cf-workspace{--cf-side:clamp(175px,15vw,250px)}
+.pbx-offline-shell .cf-toolbar,.pbx-offline-shell .cf-name{min-width:0}
+.pbx-offline-shell footer{width:100%;max-width:none;margin:12px 0 0;padding:0;font-size:11px}
+@media(max-width:1050px){.pbx-offline-shell .pbx-live-content{padding:22px 18px 30px}.pbx-offline-shell .extension-plan{grid-template-columns:1fr 1fr}.pbx-offline-shell .extension-plan>div:first-child{grid-column:1/-1}}
+@media(max-width:760px){.pbx-offline-shell .pbx-live-content{padding:18px 12px 24px}.pbx-offline-shell .pbx-live-rail .live-workflow-nav{display:flex}.pbx-offline-shell .offline-source-stage{width:max-content}.pbx-offline-shell main.live-workflow-main .workflow-page{padding:14px 12px}.pbx-offline-shell .extension-plan{grid-template-columns:1fr}.pbx-offline-shell .workflow-controls{grid-template-columns:90px 1fr 90px;gap:6px}.pbx-offline-shell .source-import-row{grid-template-columns:1fr}.pbx-offline-shell .cf-workspace{--cf-side:175px}}
+
+/* Shared live workspace components (Preview9.3c2). */
+.live-connect-page .page-heading{margin-bottom:18px}
+.live-connect-grid{grid-template-columns:repeat(2,minmax(200px,1fr))}
+.live-connect-grid label{font-weight:600}
+.live-connect-actions{grid-column:1/-1}
+.live-connection-summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:2px 0}
+.live-connection-summary strong{font-size:1.05rem}
+.live-connection-summary p{margin:5px 0 0}
+.live-connection-summary #writeBanner{font-size:.83rem}
+.live-extension-plan{grid-template-columns:minmax(240px,1fr) repeat(2,minmax(135px,210px))}
+.live-plan-stats{display:grid;gap:4px;padding:12px 16px;background:#f8fafc;border:1px solid var(--border);border-radius:9px}
+.live-plan-stats strong{font-size:1.5rem;color:var(--ink)}
+.live-plan-stats span{font-size:.83rem;color:var(--muted)}
+.live-users-section-head{align-items:center}
+.live-users-section-head .section-note{margin:9px 0 0}
+.live-grid-toolbar{display:flex;align-items:end;gap:12px;margin:12px 0 14px}
+.live-grid-toolbar label{font-size:.85rem;min-width:175px;max-width:380px;flex:1}
+.live-grid-toolbar label:nth-child(2){max-width:215px}
+.live-visible-count{color:var(--muted);font-size:.84rem;margin-left:auto;padding-bottom:8px}
+.live-extension-table{min-width:1320px}
+.live-extension-table td{vertical-align:middle}
+.live-extension-table th:first-child,.live-extension-table td:first-child{width:44px;text-align:center}
+.live-extension-table th:first-child input,.live-extension-table td:first-child input{width:18px;min-width:18px;height:18px;accent-color:var(--orange-deep)}
+.live-extension-table td:nth-child(2) input{width:80px;min-width:80px}
+.live-extension-table td:nth-child(5) input{min-width:190px}
+.live-extension-table td:nth-child(8) select{min-width:158px}
+.live-extension-table td label{font-size:0}
+.live-extension-table td input,.live-extension-table td select{font-size:.85rem;padding:9px}
+.live-extension-table td.live-not-available{text-align:center;color:var(--faint);font-size:.86rem}
+.live-extension-table td.live-not-available span{display:block;white-space:nowrap}
+.live-extension-table tr.live-dirty{background:#fff6eb}
+.live-extension-table tr.live-new{background:#f0fbf9;box-shadow:inset 4px 0 var(--teal)}
+.live-extension-table tr.live-new td{background:transparent}
+.live-extension-table tr.live-dirty td{background:transparent}
+.live-extension-table .live-tag{font-size:.72rem;color:#0b8067;font-weight:700}
+.live-extension-table .live-changed-tag{color:#a25317}
+.live-extension-table .live-readonly{width:85px;min-width:85px;background:#f6f7f9;cursor:not-allowed}
+.live-extension-table button.icon-button{padding:5px 9px;font-size:18px}
+.live-extension-table .live-row-action{white-space:nowrap;min-width:50px}
+.live-pagination{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:10px 0 20px;color:var(--muted);font-size:.85rem}
+.live-pagination button{padding:7px 10px}
+.live-field-note{background:#f8fafc;border:1px solid var(--border);padding:12px;border-radius:8px;font-size:.83rem;line-height:1.5}
+.live-change-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+.live-change-toolbar>span{color:var(--muted);font-size:.87rem}
+.live-bulk-panel{border:1px solid var(--border-strong);border-radius:10px;padding:18px;background:#fcfcfd;margin-top:20px}
+.live-bulk-panel p{font-size:.85rem}
+.live-bulk-fields{display:grid;grid-template-columns:190px minmax(180px,420px);gap:10px;align-items:center;margin:18px 0}
+.live-bulk-fields label{display:flex;flex-direction:row;align-items:center;gap:9px;font-size:.88rem;font-weight:600}
+.live-bulk-fields label input{width:18px;height:18px;accent-color:var(--orange-deep)}
+.live-bulk-fields>input,.live-bulk-fields>select{max-width:480px;width:100%;padding:9px}
+.live-review-page .section-head{align-items:center}
+.pbx-live-shell .live-app-header{padding-bottom:12px;margin-bottom:12px}
+.pbx-live-shell .live-app-header h1{margin:3px 0}
+.pbx-live-shell .live-workflow-main .workflow-page{padding:15px 18px}
+.pbx-live-shell .page-heading{margin-bottom:10px;padding-bottom:9px}
+.pbx-live-shell .page-heading h2,.pbx-live-shell .page-heading h3{margin:0}
+.pbx-live-shell .live-workflow-main>.inline-status{margin-bottom:10px;padding:9px 12px;font-size:12px}
+.pbx-heading-line{display:flex;align-items:center;gap:8px;min-width:0}
+.pbx-heading-line h3{margin:0}
+.pbx-live-shell .app-header-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:flex-end}
+.pbx-live-shell .pbx-mode-pill{background:#fff3e5;color:#85541c;border:1px solid #eed5b6;font-weight:700}
+.pbx-live-shell .pbx-mode-pill.pbx-mode-write{background:#fff0ed;color:#9b3527;border-color:#edc4bc}
+.pbx-live-shell .live-extension-plan{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.pbx-live-shell .live-extension-plan>div,.pbx-live-shell .live-extension-plan>div:first-child{display:flex;align-items:baseline;gap:7px;background:#f7f9fc;padding:7px 10px;border-radius:6px}
+.pbx-live-shell .live-plan-stats strong{font-size:17px}
+.pbx-live-shell .live-plan-stats span{font-size:11px}
+.pbx-live-shell .live-users-section-head{margin-bottom:8px}
+.pbx-live-shell .live-grid-toolbar{margin:8px 0 10px}
+.pbx-grid-meta{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-left:auto}
+.pbx-live-shell .pbx-info{display:inline-block;position:relative;flex:none;line-height:1.35;margin:0;padding:0;border:0;background:none}
+.pbx-live-shell .pbx-info>summary{display:grid;place-items:center;width:17px;height:17px;padding:0;border:1px solid #91a0b3;border-radius:50%;background:#fff;color:#526781;font:700 11px/1 Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer;list-style:none;user-select:none}
+.pbx-live-shell .pbx-info>summary::-webkit-details-marker{display:none}
+.pbx-live-shell .pbx-info>summary:hover,.pbx-live-shell .pbx-info[open]>summary{border-color:#c75225;color:#a63d17;background:#fff4ed}
+.pbx-live-shell .pbx-info-content{position:absolute;z-index:40;top:calc(100% + 7px);left:0;width:300px;max-width:calc(100vw - 38px);padding:10px 12px;border:1px solid #d5dfeb;border-radius:7px;background:#fff;color:#354964;box-shadow:0 5px 18px #15254320;font:400 12px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;text-align:left;overflow-wrap:anywhere}
+.pbx-live-shell .pbx-grid-meta .pbx-info-content{left:auto;right:0}
+.pbx-live-shell .pbx-info:not([open])>.pbx-info-content{display:none}
+@media(hover:hover){.pbx-live-shell .pbx-info:not([open]):hover>.pbx-info-content{display:block}}
+@media(max-width:760px){.pbx-live-shell .live-workflow-main .workflow-page{padding:12px}.pbx-live-shell .app-header-actions{justify-content:flex-start}.pbx-live-shell .pbx-info-content{left:auto;right:-35px;width:230px;max-width:calc(100vw - 36px)}.pbx-live-shell .pbx-grid-meta .pbx-info-content{right:0}.pbx-grid-meta{flex:1 1 100%}.pbx-live-shell .live-extension-plan>div{flex:1 1 auto}}
+/* Chromium hides closed details content via its internal content pseudo-element. */
+@media(hover:hover){.pbx-live-shell .pbx-info:not([open]):hover::details-content{content-visibility:visible}}
+.pbx-live-shell .pbx-grid-meta .live-visible-count{padding-bottom:0;width:auto}
+
+.pbx-live-shell .pbx-dept-heading,.pbx-dept-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pbx-live-shell .pbx-dept-readonly{background:#f7f9fc;border:1px solid #dce4ed;color:#536784}
+.pbx-dept-toolbar{margin:10px 0;align-items:flex-end;justify-content:flex-start}
+.pbx-dept-toolbar label{flex:1 1 220px;max-width:330px;min-width:0}
+.pbx-dept-toolbar input{width:100%}
+.pbx-dept-toolbar>span{margin-left:auto;font-size:12px;color:#536784;padding:0 0 9px}
+.pbx-live-shell .pbx-dept-table,.pbx-live-shell .pbx-dept-members{width:100%;min-width:340px;table-layout:auto}
+.pbx-live-shell .pbx-dept-table td,.pbx-live-shell .pbx-dept-members td{padding:9px 12px;overflow-wrap:anywhere}
+.pbx-live-shell .pbx-dept-table th,.pbx-live-shell .pbx-dept-members th{padding:9px 12px;text-align:left}
+.pbx-live-shell .pbx-dept-table th:last-child,.pbx-live-shell .pbx-dept-table td:last-child{text-align:right;width:90px}
+.pbx-live-shell .pbx-dept-table tbody tr:hover,.pbx-live-shell .pbx-dept-members tbody tr:hover{background:#f7f9fc}
+.pbx-live-shell .pbx-dept-view{padding:5px 10px}
+.pbx-dept-details{border:1px solid #e1e7ee;border-radius:8px;padding:14px;margin-top:14px;min-width:0}
+.pbx-live-shell #departmentStatus{margin:8px 0 12px;font-size:12px}
+@media(max-width:760px){.pbx-dept-toolbar label{max-width:none}.pbx-dept-toolbar>span{margin-left:0}.pbx-dept-details{padding:10px}}
+
+/* Override the offline theme's ID-specific two-column department editor. */
+.pbx-live-shell #departments.live-departments-page{display:block;grid-template-columns:none;gap:0;min-width:0}
+.pbx-live-shell #departments .table-wrap{width:100%;max-width:100%;min-width:0}
+.pbx-live-shell #departments .pbx-dept-table{table-layout:fixed;min-width:0}
+.pbx-live-shell #departments .pbx-dept-table th:nth-child(2){width:24%}
+.pbx-live-shell #departments .pbx-dept-table th:last-child{width:90px}
+.pbx-live-shell #departments .pbx-dept-heading{margin-bottom:12px}
+.pbx-live-shell #departments .pbx-dept-table td{padding:7px 12px;vertical-align:middle}
+.pbx-live-shell #departments .pbx-dept-table td:first-child{font-weight:600}
+.pbx-live-shell #departments .pbx-dept-toolbar{margin:0 0 14px}
+@media(max-width:600px){
+  .pbx-live-shell #departments .pbx-dept-table th:nth-child(2){width:30%;white-space:normal}
+  .pbx-live-shell #departments .pbx-dept-table th:last-child{width:62px}
+  .pbx-live-shell #departments .pbx-dept-table th,.pbx-live-shell #departments .pbx-dept-table td{padding:7px 6px;overflow-wrap:anywhere}
+  .pbx-live-shell #departments .pbx-dept-view{padding:5px 7px}
+}
+.pbx-live-shell #departmentStatus.pbx-dept-warning{background:#fff7e8;border-color:#eed5b6;color:#85541c}
+
+.pbx-live-shell .pbx-bulk-dialog{box-sizing:border-box;width:min(780px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:calc(100dvh - 40px);margin:auto;padding:20px;border:1px solid #dce4ed;border-radius:10px;background:#fff;color:#152543;box-shadow:0 20px 65px #10182840;overflow:auto}
+.pbx-bulk-dialog::backdrop{background:#10182885}
+.pbx-modal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #e1e7ee;padding-bottom:12px;margin-bottom:16px}
+.pbx-modal-heading h2{margin:0;font-size:20px}.pbx-modal-step{color:#536784;font-size:12px;white-space:nowrap}
+.pbx-bulk-dialog .live-bulk-fields{grid-template-columns:minmax(135px,190px) minmax(0,1fr);gap:12px;margin:16px 0 20px}.pbx-bulk-dialog .live-bulk-fields>input{max-width:none;min-width:0}
+.pbx-modal-actions{display:flex;justify-content:flex-end;border-top:1px solid #e1e7ee;padding-top:14px}
+.pbx-live-shell .pbx-bulk-dialog .live-review-page{display:block;width:100%;margin:0;padding:0;border:0;box-shadow:none;background:transparent;min-width:0}
+.pbx-live-shell .pbx-bulk-dialog .live-review-page[hidden],.pbx-live-shell .pbx-bulk-dialog [hidden]{display:none!important}
+.pbx-live-shell .pbx-bulk-dialog .live-review-table{min-width:440px;width:100%}.pbx-bulk-dialog .live-review-page h2{font-size:16px;margin:0}.pbx-bulk-dialog .section-note{font-size:12px}.pbx-bulk-dialog .section-head{flex-wrap:wrap}
+.pbx-bulk-dialog .live-review-table td{overflow-wrap:anywhere}.pbx-bulk-dialog .live-approval{align-items:flex-start}.pbx-bulk-dialog .live-approval input{flex:none}
+@media(max-width:600px){.pbx-live-shell .pbx-bulk-dialog{padding:14px}.pbx-bulk-dialog .live-bulk-fields{grid-template-columns:1fr;gap:7px}.pbx-bulk-dialog .live-bulk-fields>input{margin-bottom:7px}.pbx-modal-heading h2{font-size:17px}}
+
+/* r4: live user creation numbering controls and draft fields */
+.pbx-live-shell .pbx-numbering-control{display:flex;align-items:center;gap:8px;font-size:12px;white-space:nowrap;color:#536784}
+.pbx-live-shell .pbx-numbering-control select{min-width:145px;font-size:12px;padding:7px 9px}
+.pbx-live-shell .pbx-numbering-status{font-size:12px;color:#536784;margin:4px 0 9px}
+.pbx-live-shell .live-extension-table td:nth-child(6) input,.pbx-live-shell .live-extension-table td:nth-child(7) input{min-width:124px}
+.pbx-live-shell .live-extension-table td:nth-child(9) select{min-width:143px}
+@media(max-width:720px){.pbx-live-shell .pbx-numbering-control{flex-wrap:wrap}.pbx-live-shell .head-actions{flex-wrap:wrap}}
+/* Department configuration preview: compact read-only schedule and draft modal */
+.pbx-live-shell #departments .pbx-dept-table th:nth-child(2){width:32%}
+.pbx-live-shell #departments .pbx-dept-table th:nth-child(3){width:25%}
+.pbx-live-shell #departments .pbx-dept-table th:nth-child(4){width:70px}
+.pbx-live-shell #departments .pbx-dept-table th:last-child{width:116px}
+.dept-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;white-space:nowrap}
+.pbx-live-shell .dept-icon{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:5px}
+.pbx-schedule-section{margin-bottom:16px}
+.dept-schedule-heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}
+.dept-schedule-heading h3,.dept-members-title{font-size:14px;margin:0 0 6px}
+.dept-members-title{margin-top:18px}
+.dept-week{width:100%;table-layout:fixed}
+.dept-week th:first-child{width:22%}
+.pbx-live-shell .dept-week td{padding:8px;vertical-align:top}
+.dept-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.dept-fields label:last-child{grid-column:1/-1}
+.dept-fields input,.dept-fields select{width:100%;min-width:0}
+.dept-copy{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.dept-copy fieldset{border:0;padding:0;margin:0;display:flex;gap:7px;flex-wrap:wrap}
+.dept-copy fieldset label{display:flex;align-items:center;gap:3px;font-size:11px}
+.dept-copy fieldset input{width:auto}
+.dept-period{display:flex;align-items:center;gap:4px;margin-bottom:4px}
+.pbx-live-shell .dept-period input{min-width:0;width:100%;padding:5px 3px;font-size:11px}
+.pbx-live-shell .dept-period button,.pbx-live-shell .dept-add-period{padding:3px 6px;font-size:11px}
+.dept-add-period{margin-top:2px}
+.pbx-dept-editor .pbx-modal-actions{gap:8px}
+@media(max-width:760px){.pbx-live-shell #departments .pbx-dept-table{min-width:660px}.dept-fields{grid-template-columns:1fr}.pbx-dept-editor .dept-week{min-width:560px}}
+
+.dept-tabs{display:flex;gap:18px;border-bottom:1px solid #e1e7ee;margin:0 0 14px}
+.pbx-live-shell .dept-tabs button{border:0;border-radius:0;box-shadow:none;background:transparent;color:#536784;padding:9px 2px;border-bottom:2px solid transparent;font-weight:600}
+.pbx-live-shell .dept-tabs button[aria-selected=true]{color:#172b46;border-bottom-color:#f47736}
+/* Offline adapters for the reused component styles. */
+.pbx-offline-shell .pbx-info:not([open])>.pbx-info-content{display:none!important}
+.pbx-offline-shell .pbx-info[open]>.pbx-info-content{display:block}
+.pbx-offline-shell .pbx-info .extension-range strong,.pbx-offline-shell .pbx-info .extension-range span{display:block}
+.pbx-offline-shell .pbx-info .extension-range{margin:0;background:#fff;color:#354964}
+.pbx-offline-shell .live-extension-plan{display:flex;gap:8px;padding:0;background:none;border:0}
+.pbx-offline-shell .live-extension-plan>div{display:flex;align-items:baseline;gap:7px;padding:7px 10px}
+.pbx-offline-shell .live-extension-plan .live-plan-stats strong{font-size:17px}
+.pbx-offline-shell .offline-users-table{min-width:1280px!important}
+.pbx-offline-shell .offline-users-table th:first-child,.pbx-offline-shell .offline-users-table td:first-child{width:44px;text-align:center}
+.pbx-offline-shell .offline-users-table td:first-child input{width:16px;min-width:16px}
+.pbx-offline-shell .offline-users-table td:nth-child(2) input{min-width:75px;width:75px}
+.pbx-offline-shell .offline-users-table td:nth-child(5) input{min-width:175px}
+.pbx-offline-shell .offline-users-table td:nth-child(8) select{min-width:150px}
+.pbx-offline-shell .offline-users-table td:last-child button{width:32px;height:32px;padding:6px}
+.pbx-offline-shell .dept-icon svg,.pbx-offline-shell .offline-users-table button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pbx-offline-shell #departments .pbx-dept-table{min-width:640px}
+.pbx-offline-shell #departments .pbx-dept-table th:nth-child(2){width:27%}
+.pbx-offline-shell #departments .pbx-dept-table th:nth-child(3){width:24%}
+.pbx-offline-shell #departments .pbx-dept-table th:nth-child(4){width:80px}
+.pbx-offline-shell #departments .pbx-dept-table th:last-child{width:100px}
+.pbx-offline-shell .dept-name-link{padding:0;border:0;background:none;color:#233956;text-align:left;font-weight:600}
+.pbx-offline-shell .dept-name-link:hover{color:var(--orange-deep);text-decoration:underline}
+.pbx-offline-shell #departments .department-card{border:0;padding:0;gap:14px}
+.pbx-offline-shell .department-card>.card-head{display:none}
+.pbx-offline-shell #departments .dept-week,.pbx-offline-shell #departments .pbx-dept-members{min-width:420px}
+.pbx-offline-shell .department-hours .pbx-heading-line{margin-bottom:8px}
+.pbx-offline-shell .pbx-modal-actions{gap:8px;margin-top:14px}
+.pbx-offline-shell .offline-bulk-review{min-width:480px}
+.pbx-offline-shell .live-bulk-fields input[type=checkbox]{width:16px;min-width:16px}
+.pbx-offline-shell .pbx-bulk-dialog .live-bulk-fields>select{max-width:none;min-width:0}
+.pbx-offline-shell .live-bulk-fields>label{display:flex;align-items:center;gap:8px}
+.pbx-offline-shell .offline-help-row{margin-top:8px}
+.pbx-offline-shell .cf-palette .pbx-info-content{position:fixed;top:auto;left:auto;width:240px}
+.pbx-offline-shell .section-head>div:has(>h3+ .pbx-info){display:flex;align-items:center;gap:8px}

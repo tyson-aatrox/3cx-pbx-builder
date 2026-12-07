@@ -1,0 +1,16 @@
+{
+  "name": "3cx-pbx-builder",
+  "version": "0.28.10",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check public/app.js && node --check public/call-flow.js && node --check public/call-flow-model.js && node --check public/backup-import.js && python3 -m py_compile tools/generate_backup.py"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

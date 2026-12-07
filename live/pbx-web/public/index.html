@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <title>3CX PBX Builder</title>
+  <link rel="stylesheet" href="styles.css?v=0.28.10">
+  <link rel="stylesheet" href="overrides.css?v=0.28.10">
+  <link rel="stylesheet" href="call-flow.css?v=0.28.10">
+  <link rel="stylesheet" href="workflow.css?v=0.28.10">
+  <link rel="stylesheet" href="theme.css?v=0.29.1-preview8.4">
+  <link rel="stylesheet" href="utility.css?v=0.28.10">
+<link rel="stylesheet" href="pbx-appearance.css?v=1"><link rel="stylesheet" href="pbx-dark-index.css?v=1"><script src="pbx-appearance.js?v=1"></script></head>
+<body>
+  <header class="app-header">
+    <div><span class="eyebrow">DEBIAN SELF-HOSTED</span><h1>3CX PBX Builder</h1><p>Build and validate a V20 deployment without hand-editing XML.</p></div>
+    <div class="app-header-actions"><a class="button" href="live.html">Live PBX (development)</a><div class="badge">v0.28.10 · Development</div></div>
+  </header>
+
+  <main id="generatorLanding" class="generator-landing">
+    <section class="utility-intro">
+      <span class="eyebrow">CONFIGURATION SOURCE</span>
+      <h2>Start 3CX PBX Builder</h2>
+      <p>Choose how this deployment should begin. Import controls remain locked until their source is selected.</p>
+    </section>
+
+    <section class="source-options" aria-labelledby="configurationSourceHeading">
+      <h3 id="configurationSourceHeading">Configuration source</h3>
+
+      <article class="source-option" data-source-card="blank">
+        <label class="source-radio"><input type="radio" name="configurationSource" value="blank"> <span><strong>New Config (Blank)</strong><small>Start a new Update 9 configuration with no imported PBX data.</small></span></label>
+        <button id="startBlankConfig" class="primary" type="button" disabled>Start Blank Configuration</button>
+      </article>
+
+      <article class="source-option" data-source-card="backup">
+        <label class="source-radio"><input type="radio" name="configurationSource" value="backup"> <span><strong>Import existing backup</strong><small>Load users, departments, trunks, call flows and routing from a compatible 3CX 20.0.7.x, 20.0.8.x or 20.0.9.995 backup.</small></span></label>
+        <div class="source-import-row">
+          <label>3CX backup file<input id="importBackup" type="file" accept=".zip,application/zip" disabled></label>
+          <button id="importBackupButton" class="primary" type="button" disabled>Import Backup</button>
+        </div>
+      </article>
+
+      <article class="source-option" data-source-card="setupconfig">
+        <label class="source-radio"><input type="radio" name="configurationSource" value="setupconfig"> <span><strong>Import setupconfig.xml</strong><small>Pre-populate the new deployment identity and installer settings from a 3CX setup configuration.</small></span></label>
+        <div class="source-import-row">
+          <label>Setup configuration file<input id="importSetupConfig" type="file" accept=".xml,application/xml,text/xml" disabled></label>
+          <button id="importSetupConfigButton" class="primary" type="button" disabled>Import setupconfig.xml</button>
+        </div>
+      </article>
+
+      <pre id="landingStatus" class="utility-status" aria-live="polite">Select a configuration source to continue.</pre>
+    </section>
+  </main>
+
+  <nav id="generatorWorkflowNav" class="workflow-nav" aria-label="Deployment workflow" hidden>
+    <a href="#pbx" data-workflow-link="pbx"><span>1</span><strong>PBX identity</strong></a>
+    <a href="#departments" data-workflow-link="departments"><span>2</span><strong>Departments</strong></a>
+    <a href="#users" data-workflow-link="users"><span>3</span><strong>Users</strong></a>
+    <a href="#handsets" data-workflow-link="handsets"><span>4</span><strong>Handsets</strong></a>
+    <a href="#trunks" data-workflow-link="trunks"><span>5</span><strong>SIP trunks</strong></a>
+    <a href="#call-flows" data-workflow-link="call-flows"><span>6</span><strong>Call flows</strong></a>
+    <a href="#outbound" data-workflow-link="outbound"><span>7</span><strong>Outbound rules</strong></a>
+    <a href="#review" data-workflow-link="review"><span>8</span><strong>Review</strong></a>
+  </nav>
+
+  <main id="generatorWorkflow" class="workflow-main" hidden>
+    <section class="workflow-page" data-workflow-page="pbx">
+      <div class="page-heading"><span>Step 1 of 8</span><h2>PBX identity</h2><p>Enter the installation identity manually or pre-populate it from an existing setupconfig.xml. The licence owner becomes the first System Owner extension.</p></div>
+      <div class="section-head"><div><h3>Core installation settings</h3></div><div class="head-actions"><label class="button">Import customer submission<input id="importCustomerSubmission" type="file" accept=".zip,application/zip"></label></div></div>
+      <div class="grid" id="basic"></div>
+      <details><summary>Advanced installation settings</summary><div class="grid" id="advanced"></div></details>
+    </section>
+
+    <section class="workflow-page" data-workflow-page="users" hidden>
+      <div class="page-heading"><span>Step 3 of 8</span><h2>Users and Extensions</h2><p>Select the extension length before entering users or importing the completed customer workbook. The first user is the System Owner and inherits their name and email from PBX identity.</p></div>
+      <div class="extension-plan" aria-labelledby="extensionPlanHeading">
+        <div><strong id="extensionPlanHeading">Extension numbering</strong><p>All extension numbers must match the selected length.</p></div>
+        <label>Extension length
+          <select id="extensionDigits">
+            <option value="2">2 digits (10–99)</option>
+            <option value="3">3 digits (100–999)</option>
+            <option value="4">4 digits (1000–9999)</option>
+            <option value="5">5 digits (10000–99999)</option>
+          </select>
+        </label>
+        <div class="extension-range" id="extensionRange"></div>
+      </div>
+      <div class="section-head"><div><span id="extensionCount" class="pill"></span></div><div class="head-actions"><a class="button" href="templates/3cx-customer-extension-form.xlsx" download>Download customer form</a><label class="button">Import customer form<input id="importExtensions" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label><button data-action="add-five-extensions">Add 5 users</button><button class="primary" data-action="add-extension">Add user</button></div></div>
+      <div id="extensions" class="stack"></div>
+    </section>
+
+    <section class="workflow-page" data-workflow-page="handsets" hidden>
+      <div class="page-heading"><span>Step 4 of 8</span><h2>Handsets</h2><p>Assign one or more supported desk phones to each user extension. DECT handsets are configured manually in 3CX.</p></div>
+      <div class="section-head"><div><span id="handsetCount" class="pill">0 handsets</span></div><div class="head-actions"><button id="downloadHandsets">Download handset plan</button><button id="editSelectedHandsets" disabled>Edit selected</button><button data-action="add-five-handsets">Add 5 handsets</button><button class="primary" data-action="add-handset">Add handset</button></div></div>
+      <div id="handsets" class="stack"></div>
+      <aside><strong>Provisioning:</strong> Only supported desk phones are listed. DECT devices and base-station configuration remain a manual PBX task.</aside>
+    </section>
+
+    <section class="workflow-page" data-workflow-page="departments" hidden>
+      <div class="page-heading"><span>Step 2 of 8</span><h2>Departments</h2><p>Define each department’s language, prompts, information visibility, time zone, office hours and break hours.</p></div>
+      <div class="section-head"><div><h3>Department deployment plan</h3><p class="section-note">These settings are retained in the project and build plan for configuration after 3CX installation.</p></div><div class="head-actions"><button class="download-department-plan">Download build plan</button><button class="primary" data-action="add-department">Add Department</button></div></div>
+      <datalist id="departmentPromptSets"><option value="English"><option value="English (UK)"><option value="English (US)"><option value="English (Australia)"></datalist>
+      <datalist id="departmentLanguages"><option value="UK"><option value="US"><option value="English"><option value="French"><option value="German"><option value="Spanish"><option value="Italian"></datalist>
+      <div id="departmentStatus" class="inline-status" aria-live="polite">Use the bulk controls to add or clear one schedule range across multiple days.</div>
+      <div id="departments"></div>
+      <aside><strong>Backup export:</strong> departments and weekly schedules are written directly into the generated Update 9 backup. The CSV remains available for review and audit.</aside>
+    </section>
+
+    <section class="workflow-page" data-workflow-page="trunks" hidden>
+      <div class="page-heading"><span>Step 5 of 8</span><h2>Aatrox SIP trunks</h2><p>The provider is locked to the supported Aatrox Comm template. Only deployment-specific values are editable.</p></div>
+      <div class="section-head"><div><h3>Configured trunks</h3></div><button class="primary" data-action="add-trunk">Add Aatrox trunk</button></div>
+      <div id="trunks" class="stack"></div>
+    </section>
+
+    <section class="workflow-page workflow-page-wide" data-workflow-page="call-flows" hidden>
+      <div class="page-heading"><span>Step 6 of 8</span><h2>Inbound call flows</h2><p>Design each DID route visually. DIDs can route directly at trunk level or into a department GRPxxxx call-handling flow.</p></div>
+      <div class="section-head"><div><h3>Visual flow builder</h3><p class="section-note">Customer submissions use the versioned Aatrox call-flow JSON format and contain no PBX credentials.</p></div><div class="head-actions call-flow-file-actions"><select id="callFlowImportMode" aria-label="Call-flow import mode"><option value="replace">Replace current flows</option><option value="append">Add to current flows</option></select><label class="button">Import call flows<input id="importCallFlows" type="file" accept=".json,application/json"></label><button id="exportCallFlows">Export call flows</button><button class="download-call-flow-plan">Download build plan</button></div></div>
+      <div id="callFlowTransferStatus" class="inline-status" aria-live="polite">Export a call-flow file for review or import a customer submission.</div>
+      <div id="callFlowBuilder" class="call-flow-shell"></div>
+      <aside><strong>Backup export:</strong> IVRs, queues, ring groups, memberships, overflow destinations and DID routes are written directly into the generated backup. Prompt text is retained in the build plan; recorded WAV prompt media must be uploaded separately.</aside>
+    </section>
+
+    <section class="workflow-page" data-workflow-page="outbound" hidden>
+      <div class="page-heading"><span>Step 7 of 8</span><h2>Outbound rules</h2><p>Create dialling rules and select primary or backup Aatrox trunks.</p></div>
+      <div class="section-head"><div><h3>Configured rules</h3></div><button class="primary" data-action="add-outbound">Add outbound rule</button></div>
+      <div id="outboundRules" class="stack"></div>
+    </section>
+
+    <section class="workflow-page" data-workflow-page="review" hidden>
+      <div class="page-heading"><span>Step 8 of 8</span><h2>Review and export</h2><p>Review the configuration and export planning documents. RESTORE BACKUP EXPORT IS DISABLED: the previous template-based exporter could omit passwords, handset assignments and customer files.</p></div>
+      <div id="reviewSummary" class="review-summary"></div>
+      <div class="actions review-actions"><button id="generate">Validate and preview</button><button id="downloadBackup" class="primary" disabled title="Disabled: original credentials, handset assignments and archive contents cannot yet be preserved">Restore backup export disabled</button><button id="download">Download setupconfig.xml</button><button class="download-department-plan">Download department build plan</button><button class="download-call-flow-plan">Download call-flow build plan</button><button id="downloadRoles">Download role assignments</button><button id="downloadProject">Save project JSON</button><label class="button">Load project<input id="load" type="file" accept="application/json"></label></div>
+      <pre id="status" aria-live="polite">Complete the workflow, then validate the configuration.</pre>
+      <details><summary>Generated XML preview</summary><textarea id="preview" readonly spellcheck="false"></textarea></details>
+      <aside><strong>Safety warning:</strong> Do not restore any backup generated by prior PBX Builder releases to a production 3CX system. <strong>Restore target:</strong> the generated archive is based on 3CX <code>20.0.8.1121</code> (v20 Update 9). Restore it onto that build before applying later 3CX updates. The setupconfig.xml download remains available as a secondary deployment option.</aside>
+    </section>
+  </main>
+
+  <dialog id="handsetDialog" class="handset-dialog">
+    <form method="dialog"><div class="card-head"><div><span class="eyebrow">HANDSET SETTINGS</span><h3 id="handsetDialogTitle">Edit handset</h3></div><button value="cancel" class="danger icon-button" aria-label="Close">×</button></div>
+      <div id="handsetDialogFields"></div><div class="actions"><button value="cancel">Cancel</button><button id="saveHandsetSettings" value="default" class="primary">Save settings</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="handsetBulkDialog" class="handset-dialog">
+    <form method="dialog"><div class="card-head"><div><span class="eyebrow">BULK EDIT</span><h3>Selected handset settings</h3></div><button value="cancel" class="danger icon-button" aria-label="Close">×</button></div>
+      <p id="handsetBulkSummary"></p><div id="handsetBulkFields"></div><div class="actions"><button value="cancel">Cancel</button><button id="applyHandsetBulk" value="default" class="primary">Apply to selected</button></div>
+    </form>
+  </dialog>
+
+  <div id="generatorWorkflowControls" class="workflow-controls" hidden>
+    <button id="previousPage">Previous</button>
+    <span id="workflowProgress" aria-live="polite"></span>
+    <button id="nextPage" class="primary">Next</button>
+  </div>
+  <footer>Complete backup generation for 3CX v20 Update 9 · Build 20.0.8.1121</footer>
+  <script src="vendor/jszip.min.js?v=3.10.1"></script>
+  <script type="module" src="app.js?v=0.28.10-1gb"></script>
+</body>
+</html>
