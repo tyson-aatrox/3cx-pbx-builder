@@ -153,5 +153,3 @@ def request_bytes(url, method='GET', headers=None, data=None, timeout=20, max_by
         connection.close()
 
 
-
-

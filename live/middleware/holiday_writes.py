@@ -475,4 +475,3 @@ def validate_pbx_prompt(session, filename):
         raise HolidayWriteError(409, 'Selected PBX prompt no longer exists; refresh prompts')
     return filename
 
-
