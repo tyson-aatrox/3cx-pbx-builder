@@ -821,11 +821,11 @@ $('deptReview').onclick=async()=>{
       const generation=++deptReviewGeneration;
       const result=await api('/api/live/department/prepare','POST',{id:original?.Id??null,expected:original,proposed});
       if(generation!==deptReviewGeneration||!$('departmentEditor').open)return;
-      if(result.host!=='crouchlab.3cx.com.au'||!result.writeEnabled||!result.approval)throw Error('Invalid server review response');
+      if(!state?.host||result.host!==state.host||!result.writeEnabled||!result.approval)throw Error('Invalid server review response');
       deptApproval=result.approval;before=result.before;after=result.proposed;
     }
     $('deptReviewContent').innerHTML='<h3>'+esc(original?'Review department changes':'Review new department')+'</h3><div class="table-wrap"><table class="user-table dept-week"><thead><tr><th>Setting</th><th>Current</th><th>Proposed</th></tr></thead><tbody><tr><td>Name</td><td>'+esc(before?.Name||'—')+'</td><td>'+esc(after.Name)+'</td></tr><tr><td>Time zone</td><td>'+esc(before?departmentZoneLabel(before.TimeZoneId):'—')+'</td><td>'+esc(departmentZoneLabel(after.TimeZoneId))+'</td></tr>'+departmentDays.map(day=>'<tr><td>'+day+'</td><td>'+esc(before?deptPeriodLabel(before.Hours,day)+' / '+deptPeriodLabel(before.BreakTime,day):'—')+'</td><td>'+esc(deptPeriodLabel(after.Hours,day)+' / '+deptPeriodLabel(after.BreakTime,day))+'</td></tr>').join('')+'</tbody></table></div><p class="section-note">Daily values: office hours / break times.</p>';
-    deptReviewControls(!!deptApproval,deptApproval?'Target: crouchlab.3cx.com.au. Review expires after 120 seconds.':'Draft only. Writes are disabled or the selected department is protected.');
+    deptReviewControls(!!deptApproval,deptApproval?'Target: '+esc(state.host)+'. Review expires after 120 seconds.':'Draft only. Writes are disabled or the selected department is protected.');
     $('deptEditPage').hidden=true;$('deptReviewPage').hidden=false;$('deptEditorStep').textContent='2 / 2 · Review';deptError('');
   }catch(e){deptError(e.message)}
   finally{deptBusy=false;$('deptReview').disabled=false;$('deptReview').textContent='Review';}

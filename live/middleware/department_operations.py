@@ -2,16 +2,17 @@
 import copy
 import os
 import re
-from user_operations import Problem, _json, all_groups, department_timezone_context
-HOST='crouchlab.3cx.com.au'
+from user_operations import Problem, _json, all_groups, department_timezone_context, pilot_target_host
 FIELDS=('Name','TimeZoneId','Hours','BreakTime')
 DAYS=('Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday')
 SCHEDULE_TYPE='SpecificHoursExcludingHolidays'
 PROTECTED=('Number','IsDefault','Props','TranscriptionMode','CallUsRequirement','CallUsEnablePhone','CallUsEnableChat','CallUsEnableVideo','ClickToCallId','AllowCallService','Language','PromptSet','CustomPrompt','MusicOnHold','GloballyVisible','CallHandlingMode','CustomOperator','DisableCustomPrompt','OverrideHolidays','OverrideExpiresAt','OfficeRoute','OutOfOfficeRoute','BreakRoute','HolidaysRoute','Members','OfficeHolidays','Rights')
 def enabled(session=None):
-    return (os.getenv('PBX_DEPARTMENT_CONFIG_WRITES_ENABLED')=='1' and
-            os.getenv('PBX_WRITE_ALLOWED_HOST')==HOST and
-            (session is None or (session.get('host')==HOST and session.get('base')=='https://'+HOST)))
+    host = pilot_target_host()
+    return bool(host and os.getenv('PBX_DEPARTMENT_CONFIG_WRITES_ENABLED') == '1' and
+                os.getenv('PBX_WRITE_ALLOWED_HOST', '').strip().lower().rstrip('.') == host and
+                (session is None or
+                 (session.get('host') == host and session.get('base') == 'https://' + host)))
 def require_scope(session):
     if not enabled(session):raise Problem(403,'Department configuration writes are disabled for this PBX')
 def name_ok(name):

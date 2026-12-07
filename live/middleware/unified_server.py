@@ -35,9 +35,9 @@ class UnifiedHandler(pbx_server.Handler,central_legacy.Handler):
             return central_legacy.response(self,200,{'status':'ok',
                 'version':'shared-pilot.user-preview.9.3c1a',
                 'writesEnabled':pbx_server.pilot_write_window_open(),
-                'writeScope':('allowlisted-demo-user-text-and-phone-edits' if pbx_server.user_operations.phone_write_enabled() else 'allowlisted-demo-user-text-edits') if pbx_server.pilot_user_numbers() else 'single-demo-extension-last-name',
+                'writeScope':('allowlisted-pilot-user-text-and-phone-edits' if pbx_server.user_operations.phone_write_enabled() else 'allowlisted-pilot-user-text-edits') if pbx_server.pilot_user_numbers() else 'single-pilot-extension-last-name',
                 'phoneWritesEnabled':bool(pbx_server.pilot_write_window_open() and pbx_server.pilot_user_numbers() and pbx_server.user_operations.phone_write_enabled()),
-                'departmentWritesEnabled':bool(pbx_server.pilot_write_window_open() and os.getenv('PBX_BULK_DEPARTMENT_WRITE_ENABLED')=='1' and pbx_server.user_operations.pilot_target_host()=='crouchlab.3cx.com.au'),
+                'departmentWritesEnabled':bool(pbx_server.pilot_write_window_open() and os.getenv('PBX_BULK_DEPARTMENT_WRITE_ENABLED')=='1' and pbx_server.user_operations.pilot_target_host() is not None),
                 'departmentConfigWritesEnabled':pbx_server.department_operations.enabled(),'holidayWritesEnabled':False,'middleware':'unified'})
         if path in PBX_EXACT or any(path.startswith(prefix) for prefix in PBX_PREFIXES):
             return pbx_server.Handler.dispatch(self)

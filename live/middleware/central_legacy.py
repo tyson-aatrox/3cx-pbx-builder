@@ -419,8 +419,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     not secrets.compare_digest(supplied,DEMO_WRITE_KEY)):
                     return response(self,403,{'error':'Demo upload authorisation failed'})
                 if (s.get('customerUUID'),s.get('host'),s.get('base')) != (
-                     holiday_writes.DEMO_UUID,holiday_writes.DEMO_HOST,
-                     'https://'+holiday_writes.DEMO_HOST):
+                     holiday_writes.configured_customer_uuid(),holiday_writes.configured_host(),
+                     'https://'+holiday_writes.configured_host()):
                     return response(self,403,{'error':'Demo customer connection required'})
                 size=int(self.headers.get('Content-Length','0'))
                 if not 2<=size<=12*1024*1024:raise ValueError('Audio upload exceeds permitted request size')
@@ -442,13 +442,14 @@ class Handler(http.server.BaseHTTPRequestHandler):
                         or not secrets.compare_digest(supplied,DEMO_WRITE_KEY)):
                     return response(self,403,{'error':'Demo write authorisation failed'})
                 if (s.get('customerUUID'),s.get('host'),s.get('base')) != (
-                        holiday_writes.DEMO_UUID,holiday_writes.DEMO_HOST,
-                        'https://'+holiday_writes.DEMO_HOST):
+                        holiday_writes.configured_customer_uuid(),holiday_writes.configured_host(),
+                        'https://'+holiday_writes.configured_host()):
                     return response(self,403,{'error':'Demo customer connection required'})
                 # Static audit identity means a shared operator, NOT staff attribution.
                 write_session={**s,'verifiedOperator':{
                     'provider':'local-demo','subject':'local-demo-write-gate',
-                    'holidayWriteCustomerUUIDs':[holiday_writes.DEMO_UUID]}}
+                    'holidayWriteCustomerUUIDs':([holiday_writes.configured_customer_uuid()]
+                        if holiday_writes.configured_customer_uuid() else [])}}
                 size=int(self.headers.get('Content-Length','0'))
                 if size<2 or size>holiday_writes.MAX_BODY:raise ValueError('Invalid write request size')
                 proposal=json.loads(self.rfile.read(size))

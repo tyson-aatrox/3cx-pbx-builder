@@ -71,7 +71,7 @@ def pilot_user_numbers():
 
 
 def pilot_write_window_open():
-    """Extra pilot-only gate: an exact demo host and one nominated test extension."""
+    """Extra pilot-only gate: an exact configured host and nominated test extension."""
     target = os.getenv('PILOT_TEST_EXTENSION_NUMBER', '')
     return bool(
         os.getenv('PILOT_WRITES_UNLOCKED', '0') == '1'
@@ -96,7 +96,7 @@ def pilot_plan_allowed(session, plan):
     if plan.get('action') == 'bulk-department':
         before=plan.get('before')
         if (os.getenv('PBX_BULK_DEPARTMENT_WRITE_ENABLED') != '1'
-            or user_operations.pilot_target_host() != 'crouchlab.3cx.com.au'
+            or not user_operations.pilot_target_host()
             or not allowed or not isinstance(before,list)
             or not 1<=len(before)<=25 or plan.get('count')!=len(before)
             or type(plan.get('GroupId')) is not int or plan['GroupId']<=0

@@ -3,8 +3,8 @@ import os
 import unittest
 from unittest.mock import patch
 import department_operations as ops
-HOST={'host':'crouchlab.3cx.com.au','base':'https://crouchlab.3cx.com.au'}
-FLAGS={'PBX_DEPARTMENT_CONFIG_WRITES_ENABLED':'1','PBX_WRITE_ALLOWED_HOST':'crouchlab.3cx.com.au'}
+HOST={'host':'pilot-pbx.example.com','base':'https://pilot-pbx.example.com'}
+FLAGS={'PBX_DEPARTMENT_CONFIG_WRITES_ENABLED':'1','PBX_PILOT_ALLOWED_HOSTS':'pilot-pbx.example.com','PBX_WRITE_ALLOWED_HOST':'pilot-pbx.example.com'}
 ZONES=[{'Id':'42','Name':'Perth','IanaName':'Australia/Perth'}]
 def schedule(*periods):
     return {'Type':ops.SCHEDULE_TYPE,'IgnoreHolidays':False,'Periods':list(periods)}

@@ -105,8 +105,9 @@ def _mode():
 
 def write_allowed(session, plan=None):
     mode = _mode()
-    if (mode == 'off' or session.get('host', '').lower() != 'aatroxdemo.3cx.com.au'
-            or session.get('base', '').rstrip('/') != 'https://aatroxdemo.3cx.com.au'):
+    target = user_operations.pilot_target_host()
+    if (mode == 'off' or not target or session.get('host', '').lower() != target
+            or session.get('base', '').rstrip('/') != 'https://' + target):
         return False
     if mode == 'demo-single':
         number = os.getenv('CALLER_ID_TEST_EXTENSION_NUMBER', '')

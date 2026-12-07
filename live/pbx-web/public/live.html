@@ -41,11 +41,11 @@
       </div>
       <div id="connectPanel">
         <form id="connectForm" class="grid live-connect-grid" autocomplete="on">
-          <label>PBX URL<input type="url" name="url" value="https://crouchlab.3cx.com.au" placeholder="https://your-pbx.example.com" required autocomplete="url"></label>
-          <label>System Owner username<input name="username" value="998" required autocomplete="username"></label>
+          <label>PBX URL<input type="url" name="url" value="" placeholder="https://your-pbx.example.com" required autocomplete="url"></label>
+          <label>System Owner username<input name="username" value="" required autocomplete="username"></label>
           <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
           <label>Security code (if required)<input name="securityCode" autocomplete="one-time-code"></label>
-          <div class="live-connect-actions"><button class="primary" type="submit" id="connectBtn">Connect</button></div><p class="section-note" style="grid-column:1/-1">Lab PBX details are pre-filled for testing. Use your browser password manager to fill the password, or enter it manually. Both pre-filled fields can be changed.</p>
+          <div class="live-connect-actions"><button class="primary" type="submit" id="connectBtn">Connect</button></div><p class="section-note" style="grid-column:1/-1">Live writes remain disabled unless an exact server-side pilot target and approval policy are configured.</p>
         </form>
       </div>
       <div id="connectedPanel" hidden>

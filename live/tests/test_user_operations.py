@@ -228,10 +228,10 @@ class UserTests(unittest.TestCase):
             self.assertEqual(self.users[1]['LastName'],'Jones')
 
     def _phone_demo(self):
-        self.session.update(host='aatroxdemo.3cx.com.au',base='https://aatroxdemo.3cx.com.au')
+        self.session.update(host='demo-pbx.example.com',base='https://demo-pbx.example.com')
         self.users[0].update(Mobile='',OutboundCallerID='61200000000')
         self.users.append({'Id':2,'Number':'101','FirstName':'Ben','LastName':'Jones','EmailAddress':'b@example.com','Mobile':'0400000000','OutboundCallerID':'61200000001'})
-        return {'PILOT_WRITES_UNLOCKED':'1','PBX_LIVE_WRITE_ENABLED':'1','PBX_WRITE_ALLOWED_HOST':'aatroxdemo.3cx.com.au','PBX_PILOT_USER_WRITE_NUMBERS':'100,101','PBX_PILOT_PHONE_WRITES_ENABLED':'1'}
+        return {'PILOT_WRITES_UNLOCKED':'1','PBX_LIVE_WRITE_ENABLED':'1','PBX_PILOT_ALLOWED_HOSTS':'demo-pbx.example.com,pilot-pbx.example.com','PBX_WRITE_ALLOWED_HOST':'demo-pbx.example.com','PBX_PILOT_USER_WRITE_NUMBERS':'100,101','PBX_PILOT_PHONE_WRITES_ENABLED':'1'}
 
     def test_phone_individual_exact_patch_and_clear(self):
         flags=self._phone_demo(); writes=[]
@@ -314,12 +314,12 @@ class UserTests(unittest.TestCase):
 
     def test_sandbox_mobile_commit_and_cross_host_denial(self):
         flags=self._phone_demo()
-        flags['PBX_WRITE_ALLOWED_HOST']='crouchlab.3cx.com.au'
-        self.session.update(host='crouchlab.3cx.com.au',base='https://crouchlab.3cx.com.au')
+        flags['PBX_WRITE_ALLOWED_HOST']='pilot-pbx.example.com'
+        self.session.update(host='pilot-pbx.example.com',base='https://pilot-pbx.example.com')
         with patch.dict(os.environ,flags),patch.object(ops,'_json',side_effect=self.mock_api):
             plan=ops.prepare(self.session,{'action':'bulk-update','ids':[1,2],'changes':{'MobileNumber':'0400000001'}})
             with self.assertRaises(ops.Problem):
-                ops.commit({**self.session,'host':'aatroxdemo.3cx.com.au','base':'https://aatroxdemo.3cx.com.au'},plan)
+                ops.commit({**self.session,'host':'demo-pbx.example.com','base':'https://demo-pbx.example.com'},plan)
             self.assertTrue(ops.commit(self.session,plan)['complete'])
             self.assertTrue(all(u['Mobile']=='0400000001' for u in self.users))
 

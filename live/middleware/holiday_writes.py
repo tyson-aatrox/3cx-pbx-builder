@@ -8,6 +8,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import secrets
 import sqlite3
 import fcntl
@@ -17,8 +18,15 @@ import urllib.error
 import urllib.request
 import pbx_transport
 
-DEMO_HOST = 'aatroxdemo.3cx.com.au'
-DEMO_UUID = 'aatrox-demo-001'
+def configured_host():
+    host = os.getenv('HOLIDAY_WRITE_ALLOWED_HOST', '').strip().lower().rstrip('.')
+    return host if re.fullmatch(r'(?=.{1,253}\Z)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}', host) else ''
+
+
+def configured_customer_uuid():
+    return os.getenv('HOLIDAY_WRITE_CUSTOMER_UUID', '').strip()
+
+
 TTL = 180
 MAX_BODY = 8192
 
@@ -29,7 +37,9 @@ class HolidayWriteError(Exception):
 
 
 def enabled():
-    return os.getenv('HOLIDAY_WRITES_ENABLED') == '1' and os.getenv('HOLIDAY_WRITES_DEMO_ONLY') == '1'
+    return bool(os.getenv('HOLIDAY_WRITES_ENABLED') == '1'
+                and os.getenv('HOLIDAY_WRITES_DEMO_ONLY') == '1'
+                and configured_host() and configured_customer_uuid())
 
 
 def canonical(obj):
@@ -110,16 +120,18 @@ def holiday_payload(p, group_number):
 def check_session(session):
     if not enabled():raise HolidayWriteError(403,'Holiday writes are disabled')
     # Fail closed: internal key, 3CX token, and customer UUID are not operator identity.
-    # A trusted server-side gate supplies a fixed, DEMO-only audit identity; never from JSON.
+    # A trusted server-side gate supplies a fixed, configured-customer audit identity; never from JSON.
     operator=session.get('verifiedOperator')
     if not isinstance(operator,dict) or operator.get('provider')!='local-demo' or not isinstance(operator.get('subject'),str) or not operator['subject']:
         raise HolidayWriteError(403,'Verified operator identity is required')
     allowed=operator.get('holidayWriteCustomerUUIDs')
     if not isinstance(allowed,(list,tuple)) or session.get('customerUUID') not in allowed:
         raise HolidayWriteError(403,'Operator is not authorised for this customer')
+    target_host = configured_host()
+    target_uuid = configured_customer_uuid()
     if (session.get('customerUUID'),session.get('host'),session.get('base')) != (
-            DEMO_UUID,DEMO_HOST,'https://'+DEMO_HOST):
-        raise HolidayWriteError(403,'Only the configured demo PBX is permitted')
+            target_uuid, target_host, 'https://' + target_host):
+        raise HolidayWriteError(403,'Only the configured holiday-write PBX is permitted')
 
 
 def get_current(session, holiday_id):
@@ -188,7 +200,7 @@ def _audit_tx(db, event, item, outcome):
        (at,event,customer_uuid,pbx_host,department_id,holiday_id,proposal_id,outcome,details_json)
        VALUES (?,?,?,?,?,?,?,?,?)''',(
         dt.datetime.now(dt.timezone.utc).isoformat(), event, item['customer_uuid'],
-        DEMO_HOST, item['department_id'], item['holiday_id'], item['proposal_id'],
+        configured_host(), item['department_id'], item['holiday_id'], item['proposal_id'],
         outcome, canonical({'action':item['action'],'proposalId':item['proposal_id']}).decode()))
 
 

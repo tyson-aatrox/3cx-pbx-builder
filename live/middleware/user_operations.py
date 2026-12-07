@@ -15,14 +15,21 @@ TTL = 120
 ALLOWED_CHANGES = {'FirstName', 'LastName', 'EmailAddress'}
 PREVIEW_PHONE_FIELDS = {'MobileNumber', 'OutboundCallerID'}
 
-# A deployment selects exactly one explicitly approved development PBX.
-# Never accept a destination from an application request or a wildcard.
-PILOT_TEST_HOSTS = frozenset(('aatroxdemo.3cx.com.au', 'crouchlab.3cx.com.au'))
+# The exact pilot allowlist is supplied only through server-side deployment
+# configuration. No host is trusted by default; wildcard and IP entries fail closed.
+def pilot_allowed_hosts():
+    raw = os.getenv('PBX_PILOT_ALLOWED_HOSTS', '')
+    hosts = set()
+    for value in raw.split(','):
+        host = value.strip().lower().rstrip('.')
+        if re.fullmatch(r'(?=.{1,253}\Z)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}', host):
+            hosts.add(host)
+    return hosts
 
 
 def pilot_target_host():
-    host = os.getenv('PBX_WRITE_ALLOWED_HOST', '')
-    return host if host in PILOT_TEST_HOSTS else None
+    host = os.getenv('PBX_WRITE_ALLOWED_HOST', '').strip().lower().rstrip('.')
+    return host if host and host in pilot_allowed_hosts() else None
 
 CREATE_ROLES = {'users','receptionists','managers','group_admins','group_owners','system_admins','system_owners'}
 
