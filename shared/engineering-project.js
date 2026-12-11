@@ -1,5 +1,7 @@
 import {createProject,parseProject,revise,VERSION} from './discovery-contract/project-model.js';
 
+import {engineeringReview} from './discovery-contract/engineering-handoff.js';
+
 export const WORKSPACE_FORMAT='aatrox.pbx-builder-workspace';
 const WORKSPACE_VERSION=1;
 const MAX_WORKSPACE_BYTES=12*1024*1024;
@@ -92,4 +94,10 @@ export function summarizeChanges(workspace){
  return {baselineAvailable:!!b,sourceSchema:workspace.source?.originalSchema??null,
   sourceRevision:workspace.source?.normalized.revision??null,designRevision:workspace.proposed.revision,
   deploymentPermitted:false,changes:rows};
+}
+
+// Consultation findings and accepted exceptions are informational for engineering;
+// this review is not a capability check or permission to deploy.
+export function consultationReview(workspace){
+ return engineeringReview(workspace.proposed);
 }

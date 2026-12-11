@@ -37,7 +37,6 @@ export function validateTelephony(t,records,version=5){
   else try{const key=numberKey(d.number);if(version>=5&&key!==d.number)errors.push(label+': number must be in canonical format');if(numbers.has(key))errors.push(label+': duplicate phone number '+d.number);numbers.add(key)}catch(e){errors.push(label+': '+e.message)}
   if(d.siteId&&!sites.has(d.siteId))errors.push(label+': site does not exist');
   if(d.departmentId&&!depts.has(d.departmentId))errors.push(label+': department does not exist');
-  if(d.siteId&&depts.get(d.departmentId)?.siteId&&depts.get(d.departmentId).siteId!==d.siteId)errors.push(label+': site conflicts with department');
   didMap.set(d.id,d);
  }
  for(const [i,g] of t[collection].entries()){
@@ -66,22 +65,22 @@ export function putTelephony(t,records,type,row){
 export function bulkEditDids(t,records,ids,changes={}){
  if(!Array.isArray(ids)||!ids.length||ids.length>2000||new Set(ids).size!==ids.length||ids.some(id=>!t.dids.some(d=>d.id===id)))throw Error('Select one or more existing phone numbers.');
  if(!changes||typeof changes!=='object'||Array.isArray(changes))throw Error('Invalid bulk edit.');
- const allowed=new Set(['departmentId','requirement','portId']);
+ const allowed=new Set(['siteId','departmentId','requirement','portId']);
+ if(changes.siteId!==undefined&&changes.siteId!==''&&!records.sites.some(s=>s.id===changes.siteId))throw Error('Select an existing site or Unassigned.');
  if(Object.keys(changes).some(k=>!allowed.has(k)))throw Error('Unsupported bulk edit field.');
  if(changes.departmentId!==undefined&&changes.departmentId!==''&&!records.departments.some(d=>d.id===changes.departmentId))throw Error('Select an existing department or Unassigned.');
  if(changes.requirement!==undefined&&!REQUIREMENTS.includes(changes.requirement))throw Error('Select a valid requirement.');
  if(changes.portId!==undefined&&changes.requirement!=='port')throw Error('A port can only be assigned when the requirement is Port.');
  const selected=new Set(ids),next=structuredClone(t);
  for(const did of next.dids.filter(d=>selected.has(d.id))){
+  if(changes.siteId!==undefined)did.siteId=changes.siteId;
   if(changes.departmentId!==undefined){
    did.departmentId=changes.departmentId;
-   const assignedSite=records.departments.find(d=>d.id===changes.departmentId)?.siteId;
-   if(assignedSite&&did.siteId!==assignedSite)did.siteId=assignedSite;
   }
   if(changes.requirement!==undefined)did.requirement=changes.requirement;
   if(changes.requirement==='port'&&!did.number)throw Error('Unallocated new numbers cannot be marked for Port. Add a number first.');
  }
- if(changes.requirement!==undefined){
+ if(changes.requirement!==undefined&&(changes.requirement!=='port'||changes.portId!==undefined)){
   for(const port of next.ports)port.didIds=port.didIds.filter(id=>!selected.has(id));
   if(changes.requirement==='port'&&changes.portId){
    const port=next.ports.find(p=>p.id===changes.portId);
@@ -126,6 +125,18 @@ export function addNumbers(t,records,numbers,defaults={},idFactory=()=>crypto.ra
  const next=structuredClone(t);
  for(const number of numbers)next.dids.push({...blankDid(idFactory()),...defaults,number:numberKey(number)});
  return checked(next,records);
+}
+
+// Inventory operations retain legacy port metadata while detaching obsolete DID references.
+export function putInventoryDid(t,records,row){
+ const next=structuredClone(t);
+ if(row.requirement!=='port')for(const port of next.ports)port.didIds=port.didIds.filter(id=>id!==row.id);
+ return putTelephony(next,records,'dids',row);
+}
+export function removeInventoryDids(t,records,ids){
+ const next=structuredClone(t),selected=new Set(ids);
+ for(const port of next.ports)port.didIds=port.didIds.filter(id=>!selected.has(id));
+ return removeTelephony(next,records,'dids',ids);
 }
 
 // Preserve v4 records and assignments; no port type is inferred.

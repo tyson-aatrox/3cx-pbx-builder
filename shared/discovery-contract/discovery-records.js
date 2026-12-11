@@ -16,7 +16,7 @@ export function blankRecord(type,id=crypto.randomUUID()){
  return {id,...Object.fromEntries(RECORD_FIELDS[type].map(k=>[k,k==='quantity'?1:k==='officeHours'?defaultHours():'']))};
 }
 export function userName(u){return [u.firstName,u.lastName].filter(Boolean).join(' ')||u.extension||'Unnamed user'}
-export function effectiveSite(records,user){return user.siteId||records.departments.find(d=>d.id===user.departmentId)?.siteId||''}
+export function effectiveSite(records,user){return user.siteId||''}
 export function validateRecords(records,version=17){
  if(!exact(records,RECORD_TYPES)||!RECORD_TYPES.every(k=>Array.isArray(records[k])&&records[k].length<=1000))return ['Invalid record collections (maximum 1000 per section)'];
  const errors=[],ids=new Set(),extensions=new Set();
@@ -37,7 +37,7 @@ export function validateRecords(records,version=17){
  const validRef=(r,k,target,label)=>{if(r[k]&&!maps[target].has(r[k]))errors.push(label+': selected '+target+' record does not exist')};
  for(const [i,r] of records.sites.entries())if(!r.name.trim())errors.push('Site '+(i+1)+': name is required');
  for(const [i,r] of records.departments.entries()){
-  const label='Department '+(i+1);if(!r.name.trim())errors.push(label+': name is required');validRef(r,'siteId','sites',label);
+  const label='Department '+(i+1);if(!r.name.trim())errors.push(label+': name is required'); // Legacy department siteId is retained for file compatibility only.
  }
  for(const [i,r] of records.users.entries()){
   const label='User '+(i+1);
@@ -45,7 +45,6 @@ export function validateRecords(records,version=17){
   if(r.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email))errors.push(label+': invalid email address');
   if(r.extension){if(!/^\d{2,5}$/.test(r.extension))errors.push(label+': extension must contain 2–5 digits');if(extensions.has(r.extension))errors.push(label+': duplicate extension '+r.extension);extensions.add(r.extension)}
   validRef(r,'siteId','sites',label);validRef(r,'departmentId','departments',label);
-  const dept=maps.departments.get(r.departmentId);if(r.siteId&&dept?.siteId&&r.siteId!==dept.siteId)errors.push(label+': user site conflicts with department site');
  }
  for(const [i,r] of records.handsets.entries()){
   const label='Handset '+(i+1);if(!r.make.trim()||!r.model.trim())errors.push(label+': make and model are required (use TBD if unknown)');
@@ -92,6 +91,7 @@ export function bulkDeleteUsers(records,ids){
  copy.users=copy.users.filter(u=>!remove.has(u.id));
  return checked(copy);
 }
+// Legacy helper retained for older callers; no longer exposed by Discovery UI.
 export function copySitesToDepartments(records,idFactory=()=>crypto.randomUUID()){
  const copy=structuredClone(records),mapped=new Set(copy.departments.map(d=>d.siteId+'|'+d.name));
  let created=0;

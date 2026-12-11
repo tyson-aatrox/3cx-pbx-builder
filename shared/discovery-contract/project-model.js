@@ -1,8 +1,8 @@
 import {blankBLF,validateBLF,validateLegacyBLF,migrateBLF} from './discovery-blf.js';
 import {blankFlows,validateFlows,flowHandoffIssues} from './discovery-flow-model.js?v=4.9.0';
-import {blankTelephony,validateTelephony,migrateTelephonyV4} from './discovery-telephony.js?v=3.1.0';
+import {blankTelephony,validateTelephony,migrateTelephonyV4} from './discovery-telephony.js?v=3.3.0';
 import {blankHours} from './discovery-hours.js?v=2.3.0';
-import {emptyRecords,validateRecords} from './discovery-records.js?v=2.5.0';
+import {emptyRecords,validateRecords} from './discovery-records.js?v=2.6.0';
 export const VERSION=19;
 export const SECTIONS=['customer','sites','departments','users','handsets','numbers','hours','callFlows','services','actions'];
 export const WORKFLOW_SECTIONS=SECTIONS.filter(k=>k!=='hours');

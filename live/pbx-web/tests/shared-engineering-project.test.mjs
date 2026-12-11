@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createProject,withFindingOverride} from '../../../shared/discovery-contract/project-model.js';
-import {blankRecord} from '../../../shared/discovery-contract/discovery-records.js';
+import {createProject,withFindingOverride,WORKFLOW_SECTIONS} from '../../../shared/discovery-contract/project-model.js';
+import {blankRecord,effectiveSite,deleteRecord} from '../../../shared/discovery-contract/discovery-records.js';
 import {blankTemplate,assignBLF} from '../../../shared/discovery-contract/discovery-blf.js';
-import {blankDid,putTelephony} from '../../../shared/discovery-contract/discovery-telephony.js';
-import {importDiscoveryHandover,createEngineeringProject,replaceProposed,serializeEngineeringProject,reopenEngineeringProject,summarizeChanges} from '../../../shared/engineering-project.js';
+import {blankDid,blankPort,putTelephony,putInventoryDid} from '../../../shared/discovery-contract/discovery-telephony.js';
+import {importDiscoveryHandover,createEngineeringProject,replaceProposed,serializeEngineeringProject,reopenEngineeringProject,summarizeChanges,consultationReview} from '../../../shared/engineering-project.js';
 const id='aabbccdd-1234-4123-8123-123456789abc',created='2026-12-04T02:00:00.000Z',later='2026-12-04T02:01:00.000Z';
 function fixture(){
  let p=createProject(id,created);
@@ -74,4 +74,32 @@ test('new engineering project has no Discovery baseline and no deployment permis
  assert.equal(w.source,null);assert.equal(summarizeChanges(w).baselineAvailable,false);
  assert.equal(w.proposed.handoff.deploymentPermitted,false);
  assert.deepEqual(reopenEngineeringProject(serializeEngineeringProject(w)),w);
+});
+
+test('workflow simplification: independent user and DID sites and departments round-trip unchanged',()=>{
+ const p=fixture(),r=p.requirements.records;
+ const another={...blankRecord('sites'),name:'Another office'};
+ r.sites.push(another);r.departments[0].siteId=r.sites[0].id;r.users[0].siteId=another.id;
+ const did=p.requirements.telephony.dids[0];did.siteId=another.id;did.departmentId=r.departments[0].id;
+ const raw=JSON.stringify(p),w=importDiscoveryHandover(raw);
+ assert.deepEqual(w.proposed,p);
+ assert.equal(effectiveSite(r,{...r.users[0],siteId:''}),'');
+ assert.deepEqual(summarizeChanges(w).changes,[]);
+ const edit=structuredClone(w.proposed);edit.requirements.records=deleteRecord(edit.requirements.records,'sites',r.sites[0].id);
+ const next=replaceProposed(w,edit,later);
+ assert.equal(next.proposed.requirements.records.departments[0].siteId,r.sites[0].id);
+ assert.equal(next.proposed.requirements.records.users[0].siteId,another.id);
+ assert.equal(next.source.raw,raw);
+});
+test('port is a numbering requirement and historical port metadata is preserved without requiring a carrier workflow',()=>{
+ const p=createProject(id,created);p.requirements.customer.name='Synthetic Company';p.requirements.customer.reference='1';
+ for(const k of WORKFLOW_SECTIONS)p.requirements.sections[k].status='complete';
+ const did={...blankDid(),number:'0855500100',requirement:'port'};
+ p.requirements.telephony=putInventoryDid(p.requirements.telephony,p.requirements.records,did);
+ const w=importDiscoveryHandover(JSON.stringify(p));
+ assert.equal(consultationReview(w).ready,true);assert.equal(consultationReview(w).deploymentPermitted,false);
+ p.requirements.telephony=putTelephony(p.requirements.telephony,p.requirements.records,'ports',{...blankPort(),name:'Historic port',accountNumber:'SYNTHETIC',didIds:[did.id]});
+ const withLegacy=importDiscoveryHandover(JSON.stringify(p));
+ assert.deepEqual(withLegacy.proposed.requirements.telephony.ports,p.requirements.telephony.ports);
+ assert.equal(consultationReview(withLegacy).ready,true);
 });
